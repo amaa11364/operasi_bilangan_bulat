@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KartuMath – Petualangan Bilangan Bulat (SMP Kelas VII)</title>
+  <meta name="description" content="Media pembelajaran matematika interaktif berbasis game kartu bilangan bulat untuk siswa SMP Kelas VII.">
+  
+  <!-- Google Font: Plus Jakarta Sans (Tipografi Modern & Nyaman di Mata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Kanvas Partikel Konfeti Halus -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header Navigasi Modern & Bersih -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-logo" data-target-view="home">
+        <div class="brand-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M7 12h10"></path>
+            <path d="M12 7v10"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Kartu<span>Math</span></h1>
+          <span class="brand-tag">Matematika SMP Kelas VII</span>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-target-view="home">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-btn" data-target-view="materi">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Pelajari Materi</span>
+        </button>
+        <button class="nav-btn" data-target-view="game">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><path d="M15 12h.01M18 10h.01M18 14h.01"></path></svg>
+          <span>Arena Duel Kartu</span>
+        </button>
+        <button class="nav-btn" data-target-view="rules">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Aturan Main</span>
+        </button>
+        <button class="nav-btn" data-target-view="leaderboard">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"></path></svg>
+          <span>Peringkat</span>
+        </button>
+        <button class="nav-btn" data-target-view="teacher">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          <span>Portal Guru</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-tv-mode-toggle" class="btn-icon-soft" title="Mode TV Kelas / Layar Penuh">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Mode TV</span>
+        </button>
+        <button id="btn-sound-toggle" class="btn-icon-soft" title="Hidupkan/Matikan Efek Suara">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>Suara: Aktif</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama Aplikasi (Single Page Views) -->
+  <main class="app-container">
+
+    <!-- ====================================================================
+         VIEW 1: HALAMAN BERANDA (HOME)
+         ==================================================================== -->
+    <section id="view-home" class="view-section">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Media Pembelajaran Matematika SMP Kelas VII</span>
+          </div>
+          <h2 class="hero-title">Petualangan Seru <span>Dunia Bilangan Bulat</span></h2>
+          <p class="hero-subtitle">
+            Kuasai konsep bilangan positif, bilangan negatif, dan operasi hitung melalui arena duel kartu interaktif. Dirancang untuk pertandingan berebutan dua kelompok di kelas yang responsif di smartphone, tablet, laptop, hingga TV kelas.
+          </p>
+          <div class="hero-buttons">
+            <button id="btn-start-play-home" class="btn-primary-lg">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Mulai Duel Permainan</span>
+            </button>
+            <button class="btn-secondary-lg" data-target-view="materi">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Jelajahi Materi & Garis Bilangan</span>
+            </button>
+            <button class="btn-secondary-lg" data-target-view="rules">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Aturan Main</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-mascot-box">
+          <div class="mascot-svg-wrap">
+            <!-- Karakter Maskot Robot Koko (SVG Lembut & Bersahabat) -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#EFF6FF" />
+                  <stop offset="100%" stop-color="#DBEAFE" />
+                </linearGradient>
+                <linearGradient id="earGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#93C5FD" />
+                  <stop offset="100%" stop-color="#60A5FA" />
+                </linearGradient>
+              </defs>
+              <line x1="100" y1="36" x2="100" y2="16" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="100" cy="14" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+              <rect x="36" y="70" width="12" height="26" rx="6" fill="url(#earGrad)"/>
+              <rect x="152" y="70" width="12" height="26" rx="6" fill="url(#earGrad)"/>
+              <rect x="44" y="36" width="112" height="96" rx="30" fill="url(#bodyGrad)" stroke="#93C5FD" stroke-width="3"/>
+              <rect x="56" y="52" width="88" height="64" rx="20" fill="#1E293B"/>
+              <circle cx="80" cy="78" r="8" fill="#38BDF8"/>
+              <circle cx="82" cy="76" r="2.5" fill="#FFFFFF"/>
+              <circle cx="120" cy="78" r="8" fill="#38BDF8"/>
+              <circle cx="122" cy="76" r="2.5" fill="#FFFFFF"/>
+              <path d="M 88 94 Q 100 106 112 94" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="70" cy="90" r="5" fill="#F87171" opacity="0.6"/>
+              <circle cx="130" cy="90" r="5" fill="#F87171" opacity="0.6"/>
+              <rect x="62" y="136" width="76" height="50" rx="18" fill="url(#bodyGrad)" stroke="#93C5FD" stroke-width="3"/>
+              <circle cx="100" cy="160" r="14" fill="#68BB93"/>
+              <text x="100" y="165" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">±</text>
+            </svg>
+          </div>
+          <div class="mascot-speech-bubble">
+            "Siap bertualang dan menguji ketangkasan matematika kelompokmu?"
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Materi Utama: Operasi Hitung Bilangan Bulat SMP Kelas VII -->
+      <div class="features-grid">
+        <div class="feature-card feat-green" data-target-view="materi">
+          <div class="feature-icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </div>
+          <h3>1. Penjumlahan & Pengurangan Bilangan Bulat</h3>
+          <p>Pahami konsep pergerakan langkah pada garis bilangan: bertambah dengan melompat ke kanan (+) dan berkurang dengan melompat ke kiri (-), baik bilangan positif maupun negatif seperti <strong>+5 + (-3) = +2</strong>.</p>
+        </div>
+
+        <div class="feature-card feat-blue" data-target-view="game">
+          <div class="feature-icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="8" y1="12" x2="16" y2="12"></line><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+          </div>
+          <h3>2. Aturan Perkalian & Pembagian Tanda</h3>
+          <p>Kuasai aturan praktis tanda: perkalian dan pembagian dua bilangan bertanda <strong>sama</strong> selalu bernilai <strong>positif (+)</strong>, dan bertanda <strong>berbeda</strong> selalu bernilai <strong>negatif (-)</strong>.</p>
+        </div>
+
+        <div class="feature-card feat-coral" data-target-view="teacher">
+          <div class="feature-icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h3>3. Konsep Penjumlahan Lawan: a - (-b) = a + b</h3>
+          <p>Hilangkan kekeliruan fatal pada pengurangan bilangan negatif dengan memahami konsep penjumlahan dengan lawan bilangannya, serta visualisasi mutlak arah pada garis bilangan.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 2: HALAMAN MATERI (LEARNING & INTERACTIVE NUMBER LINE)
+         ==================================================================== -->
+    <section id="view-materi" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Modul Pembelajaran: Bilangan Bulat</h2>
+        <p>Pahami fondasi dasar arah dan nilai mutlak sebelum memulai duel kartu matematika.</p>
+      </div>
+
+      <div class="materi-grid-two">
+        <div class="info-card-box pos-tint">
+          <h3>A. Bilangan Bulat Positif</h3>
+          <p>
+            Bilangan yang nilainya <strong>lebih besar dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kanan angka 0</strong>.
+          </p>
+          <div class="example-tag-list">
+            <span class="example-tag pos-tag">+1</span>
+            <span class="example-tag pos-tag">+2</span>
+            <span class="example-tag pos-tag">+5</span>
+            <span class="example-tag pos-tag">+10</span>
+          </div>
+        </div>
+
+        <div class="info-card-box neg-tint">
+          <h3>B. Bilangan Bulat Negatif</h3>
+          <p>
+            Bilangan yang nilainya <strong>lebih kecil dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kiri angka 0</strong>. Ditandai dengan tanda minus (-).
+          </p>
+          <div class="example-tag-list">
+            <span class="example-tag neg-tag">-1</span>
+            <span class="example-tag neg-tag">-2</span>
+            <span class="example-tag neg-tag">-5</span>
+            <span class="example-tag neg-tag">-10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garis Bilangan Interaktif Draggable -->
+      <div class="interactive-section-card">
+        <h3>Garis Bilangan Interaktif (Dapat Digeser Bebas)</h3>
+        <p class="section-sub">
+          Klik/sentuh dan geser pin biru di bawah ini ke kanan atau ke kiri. Nilai dan keterangan arah akan langsung diperbarui secara otomatis.
+        </p>
+
+        <div class="drag-instruction-chip">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l3 3 3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+          <span>Fitur: Geser pin penunjuk langsung dengan mouse atau sentuhan jari Anda</span>
+        </div>
+
+        <div class="numberline-visual-box">
+          <div id="interactive-numberline-canvas"></div>
+        </div>
+
+        <div class="jump-controls-panel">
+          <div class="jump-input-group">
+            <label for="jump-start-val">Titik Awal:</label>
+            <select id="jump-start-val">
+              <option value="-5">-5</option>
+              <option value="-3">-3</option>
+              <option value="0" selected>0 (Pusat)</option>
+              <option value="2">+2</option>
+              <option value="4">+4</option>
+            </select>
+          </div>
+
+          <div class="jump-input-group">
+            <label for="jump-op-val">Operasi / Arah:</label>
+            <select id="jump-op-val">
+              <option value="+" selected>+ (Tambah / Lompat Kanan)</option>
+              <option value="-">- (Kurang / Lompat Kiri)</option>
+            </select>
+          </div>
+
+          <div class="jump-input-group">
+            <label for="jump-steps-val">Banyak Langkah:</label>
+            <select id="jump-steps-val">
+              <option value="2">2 Langkah</option>
+              <option value="3">3 Langkah</option>
+              <option value="5" selected>5 Langkah</option>
+              <option value="7">7 Langkah</option>
+            </select>
+          </div>
+
+          <button id="btn-run-jump-demo" class="btn-primary-lg" style="padding: 8px 16px; font-size: 13.5px;">
+            Simulasikan Langkah
+          </button>
+        </div>
+
+        <div id="jump-result-text" class="jump-result-box">
+          Geser pin di atas atau pilih parameter simulasi untuk mengamati pergerakan bilangan bulat.
+        </div>
+      </div>
+
+      <!-- Konteks Kehidupan Sehari-hari -->
+      <div class="interactive-section-card">
+        <h3>Penerapan Bilangan Bulat di Kehidupan Nyata</h3>
+        <p class="section-sub">Eksplorasi contoh konkret bilangan positif dan negatif melalui kontrol interaktif:</p>
+
+        <div class="realworld-context-grid">
+          <!-- Termometer Suhu -->
+          <div class="context-card">
+            <h4>Termometer Suhu (°C)</h4>
+            <div class="thermo-visual-wrap">
+              <div class="thermo-tube">
+                <div id="thermo-mercury-fill" class="thermo-mercury"></div>
+              </div>
+              <div id="temp-value-display" class="thermo-val-label">+15°C</div>
+            </div>
+            <input type="range" id="temp-slider" class="range-slider-soft" min="-15" max="35" value="15">
+            <div id="temp-concept-note" class="concept-note-box">
+              Geser slider untuk melihat suhu di atas atau di bawah titik beku 0°C.
+            </div>
+          </div>
+
+          <!-- Ketinggian Laut -->
+          <div class="context-card">
+            <h4>Ketinggian vs Kedalaman (m)</h4>
+            <div style="text-align: center; padding: 16px 0;">
+              <div id="alt-value-display" class="thermo-val-label">+150 m</div>
+            </div>
+            <input type="range" id="alt-slider" class="range-slider-soft" min="-250" max="400" value="150" step="10">
+            <div id="alt-concept-note" class="concept-note-box">
+              Di atas permukaan laut (+) vs Di bawah kedalaman laut (-).
+            </div>
+          </div>
+
+          <!-- Finansial -->
+          <div class="context-card">
+            <h4>Keuangan Untung vs Rugi</h4>
+            <div class="fin-input-row">
+              <label>Pendapatan (Uang Masuk):</label>
+              <input type="number" id="fin-income" value="50000" step="5000">
+            </div>
+            <div class="fin-input-row">
+              <label>Pengeluaran (Biaya Modal):</label>
+              <input type="number" id="fin-expense" value="35000" step="5000">
+            </div>
+            <div id="fin-result-display" class="fin-badge profit">+Rp 15.000 (UNTUNG)</div>
+            <div id="fin-concept-note" class="concept-note-box">
+              Untung bernilai positif (+), rugi bernilai negatif (-).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 3: HALAMAN PERMAINAN (DUAL-TEAM BATTLE ARENA & BUZZER STEAL)
+         ==================================================================== -->
+    <section id="view-game" class="view-section hidden">
+      <!-- Bar Atas Status Permainan -->
+      <div class="game-top-bar">
+        <div class="scoreboard-live-preview">
+          <div class="team-score-chip chip-t1">
+            <span class="t1-name-slot">Kelompok A</span>: <strong id="team1-live-score">0</strong>
+          </div>
+          <div class="team-score-chip chip-t2">
+            <span class="t2-name-slot">Kelompok B</span>: <strong id="team2-live-score">0</strong>
+          </div>
+        </div>
+
+        <div class="game-top-actions">
+          <div class="timer-box-wrapper">
+            <div class="timer-clock-badge">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span id="timer-countdown-val">02:00</span>
+            </div>
+            <div class="timer-progress-track">
+              <div id="timer-progress-bar" class="timer-progress-fill"></div>
+            </div>
+          </div>
+          <button id="btn-exit-game-arena" class="btn-exit-match" title="Keluar dan akhiri sesi pertandingan">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>Keluar Permainan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ARENA DUEL 3 KOLOM: PANEL TIM 1 (KIRI) | MEJA KARTU (TENGAH) | PANEL TIM 2 (KANAN) -->
+      <div class="dual-arena-grid">
+        
+        <!-- KOLOM 1: PANEL KELOMPOK A -->
+        <div class="team-split-panel panel-team1">
+          <div class="team-panel-header">
+            <span class="team-badge-tag">Kelompok 1</span>
+            <h3 class="team-panel-name t1-name-slot">Kelompok A</h3>
+            <div class="team-panel-score"><span id="team1-score-val">0</span> Pts</div>
+          </div>
+
+          <div class="buzzer-box">
+            <button id="btn-buzzer-team1" class="buzzer-btn" disabled>
+              <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span>TEKAN BEL KELOMPOK A</span>
+              <span class="buzzer-subtext">[Klik Layar / Tombol Keyboard: A]</span>
+            </button>
+            <div id="team1-buzzer-prompt" class="team-prompt-status">Menunggu kartu dibuka...</div>
+          </div>
+
+          <div class="team-answer-form">
+            <div class="team-input-row">
+              <input 
+                type="text" 
+                id="input-answer-team1" 
+                class="team-input-field" 
+                placeholder="Jawaban..." 
+                autocomplete="off" 
+                disabled
+              >
+              <button id="btn-submit-team1" class="btn-team-submit" disabled>Kirim</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM 2: MEJA KARTU DIGITAL & TIMER TENGAH -->
+        <div class="cards-center-table">
+          <div>
+            <div id="round-counter-text" class="round-info-badge" style="display: inline-block; background: var(--bg-surface-soft); padding: 4px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px;">Soal 1 dari 10</div>
+            <div>
+              <span id="buzzer-active-timer-badge" class="buzzer-timer-pill hidden">Sisa Waktu Menjawab: 20s</span>
+            </div>
+          </div>
+
+          <!-- 3 Slot Kartu Digital -->
+          <div id="card-arena-container" class="cards-deck-stage">
+            <!-- Diisi dinamis oleh game.js -->
+          </div>
+
+          <!-- Tampilan Soal Terbentuk -->
+          <div id="question-display-text" class="question-formula-box">
+            <span class="waiting-prompt">Tekan "Mulai Permainan" untuk mengocok kartu...</span>
+          </div>
+
+          <div style="font-size: 12.5px; color: var(--text-muted); padding-top: 6px;">
+            Aturan: Kelompok yang tercepat menekan bel berhak menjawab. Jika salah, kesempatan langsung dilempar ke kelompok lawan!
+          </div>
+        </div>
+
+        <!-- KOLOM 3: PANEL KELOMPOK B -->
+        <div class="team-split-panel panel-team2">
+          <div class="team-panel-header">
+            <span class="team-badge-tag">Kelompok 2</span>
+            <h3 class="team-panel-name t2-name-slot">Kelompok B</h3>
+            <div class="team-panel-score"><span id="team2-score-val">0</span> Pts</div>
+          </div>
+
+          <div class="buzzer-box">
+            <button id="btn-buzzer-team2" class="buzzer-btn" disabled>
+              <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span>TEKAN BEL KELOMPOK B</span>
+              <span class="buzzer-subtext">[Klik Layar / Tombol Keyboard: L]</span>
+            </button>
+            <div id="team2-buzzer-prompt" class="team-prompt-status">Menunggu kartu dibuka...</div>
+          </div>
+
+          <div class="team-answer-form">
+            <div class="team-input-row">
+              <input 
+                type="text" 
+                id="input-answer-team2" 
+                class="team-input-field" 
+                placeholder="Jawaban..." 
+                autocomplete="off" 
+                disabled
+              >
+              <button id="btn-submit-team2" class="btn-team-submit" disabled>Kirim</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 4: HALAMAN ATURAN PERMAINAN
+         ==================================================================== -->
+    <section id="view-rules" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Aturan Permainan KartuMath</h2>
+        <p>Pedoman resmi duel matematika antarkelompok kelas atau latihan bersama.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px;">
+        <div class="info-card-box">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">1. Sistem Berebutan (Buzzer Kuis)</h4>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">Soal terbuka bersamaan di tengah layar. Kelompok tercepat yang menekan tombol Bel (lewat sentuhan layar atau tombol keyboard A/L) mengunci hak menjawab pertama.</p>
+        </div>
+        <div class="info-card-box">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">2. Lemparan Kesempatan (Steal Chance)</h4>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">Jika kelompok pertama menjawab keliru atau kehabisan waktu mengetik (20 detik), kesempatan langsung berpindah ke kelompok lawan untuk mencuri poin (+75 Poin)!</p>
+        </div>
+        <div class="info-card-box">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">3. Batas Waktu 2 Menit</h4>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">Setiap kartu memiliki batas waktu maksimal 120 detik. Semakin cepat kelompok Anda menjawab, semakin besar bonus poin yang didapatkan.</p>
+        </div>
+        <div class="info-card-box">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">4. Tanpa Kalkulator</h4>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">Siswa mengasah kemampuan mental math tanpa kalkulator. Coretan kertas diperbolehkan untuk menghitung perkalian atau pembagian.</p>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1.5px dashed var(--primary-btn-bg); border-radius: var(--radius-lg); padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;">
+        <div>
+          <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">Ingin Bermain Luring Menggunakan Kartu Fisik Nyata?</h3>
+          <p style="font-size: 13.5px; color: var(--text-secondary);">Guru dapat mencetak lembar template kartu bilangan bulat presisi dengan garis potong A4.</p>
+        </div>
+        <button id="btn-open-print-cards" class="btn-primary-lg">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Buka Format Cetak Kartu</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 5: PAPAN PERINGKAT & SKOR (LEADERBOARD)
+         ==================================================================== -->
+    <section id="view-leaderboard" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Papan Peringkat & Skor Tim</h2>
+        <p>Rekapitulasi kelompok terbaik dengan perolehan poin tertinggi sepanjang sesi duel.</p>
+      </div>
+
+      <div id="leaderboard-podium-cards" class="leaderboard-podium"></div>
+
+      <div class="leaderboard-table-wrap">
+        <table class="app-table">
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Nama Kelompok</th>
+              <th>Total Poin</th>
+              <th>Akurasi (Benar/Total)</th>
+              <th>Tanggal Sesi</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 6: FITUR KHUSUS GURU (TEACHER DASHBOARD)
+         ==================================================================== -->
+    <section id="view-teacher" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Dashboard Khusus Guru</h2>
+        <p>Analisis miskonsepsi siswa, pantau rekapitulasi sesi kelas, dan gunakan mode layar proyektor untuk evaluasi bersama.</p>
+      </div>
+
+      <!-- Kartu Ringkasan Metrik Kelas -->
+      <div class="teacher-summary-cards">
+        <div class="t-stat-card card-stat-total">
+          <div class="t-stat-icon-wrap">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
+          <div class="t-stat-info">
+            <div class="label">Total Soal Terjawab</div>
+            <div id="teacher-total-questions" class="value">0</div>
+            <span class="sublabel">Akumulasi duel kelas</span>
+          </div>
+        </div>
+
+        <div class="t-stat-card card-stat-accuracy">
+          <div class="t-stat-icon-wrap">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div class="t-stat-info">
+            <div class="label">Rata-Rata Akurasi</div>
+            <div id="teacher-accuracy-rate" class="value">0%</div>
+            <span class="sublabel">Ketepatan hitung siswa</span>
+          </div>
+        </div>
+
+        <div class="t-stat-card card-stat-time">
+          <div class="t-stat-icon-wrap">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="t-stat-info">
+            <div class="label">Kecepatan Menjawab</div>
+            <div id="teacher-avg-time" class="value">0 dtk</div>
+            <span class="sublabel">Rata-rata waktu per soal</span>
+          </div>
+        </div>
+
+        <div class="t-stat-card card-stat-status">
+          <div class="t-stat-icon-wrap">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
+          <div class="t-stat-info">
+            <div class="label">Status Pemantauan</div>
+            <div class="value status-val">Sesi Aktif</div>
+            <span class="sublabel">Evaluasi Real-time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar Aksi Guru -->
+      <div class="teacher-action-toolbar">
+        <button id="btn-launch-projector" class="btn-primary-lg">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Mode Proyektor LCD Kelas</span>
+        </button>
+        <button id="btn-open-print-cards-teacher" class="btn-secondary-lg">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Cetak Kartu Fisik A4</span>
+        </button>
+        <button id="btn-export-teacher-csv" class="btn-secondary-lg">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Unduh Rekap CSV</span>
+        </button>
+        <button id="btn-reset-teacher-data" class="btn-secondary-lg" style="color: var(--card-neg-text);">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span>Bersihkan Data Sesi</span>
+        </button>
+      </div>
+
+      <!-- Analisis Miskonsepsi Berformat Kolom Terstruktur -->
+      <div class="interactive-section-card">
+        <div class="card-section-header">
+          <div>
+            <h3>Analisis Miskonsepsi & Rekomendasi Remedial</h3>
+            <p class="section-sub">Pemetaan otomatis pola kesalahan matematika siswa beserta saran tindak lanjut guru:</p>
+          </div>
+          <span class="analytics-badge-pill">Analisis Otomatis</span>
+        </div>
+        
+        <div id="teacher-misconceptions-list"></div>
+      </div>
+
+      <!-- Riwayat Lengkap Sesi Ini Berformat Tabel Data Profesional -->
+      <div class="interactive-section-card">
+        <div class="card-section-header">
+          <div>
+            <h3>Log Aktivitas & Riwayat Jawaban Seluruh Kelompok</h3>
+            <p class="section-sub">Rekaman lengkap setiap soal duel, jawaban siswa, kunci jawaban, dan durasi berpikir:</p>
+          </div>
+        </div>
+
+        <div class="leaderboard-table-wrap" style="margin-top: 14px;">
+          <table class="app-table teacher-data-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Waktu</th>
+                <th style="width: 170px;">Nama Kelompok</th>
+                <th style="width: 190px;">Soal Kartu</th>
+                <th style="width: 140px;">Jawaban Siswa</th>
+                <th style="width: 140px;">Kunci Jawaban</th>
+                <th style="width: 90px;">Durasi</th>
+                <th style="width: 110px; text-align: center;">Status Hasil</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ====================================================================
+       MODAL 1: PENGATURAN PERMAINAN BARU (LEBIH RAPIH, LUAS & TERSTRUKTUR)
+       ==================================================================== -->
+  <div id="modal-game-setup" class="modal-overlay hidden">
+    <div class="modal-card modal-setup-card">
+      <div class="modal-header">
+        <div>
+          <h3>Pengaturan Duel Antarkelompok</h3>
+          <p class="modal-subtitle">Konfigurasikan nama tim dan aturan waktu sebelum memulai sesi kuis berebutan.</p>
+        </div>
+        <button id="btn-close-setup" class="modal-close-btn">&times;</button>
+      </div>
+      <form id="form-game-setup">
+        <div class="modal-body setup-modal-body">
+          <!-- Bagian 1: Profil Kelompok Bertanding -->
+          <div class="setup-section-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Nama Kelompok Bertanding</span>
+          </div>
+          
+          <div class="setup-teams-grid">
+            <!-- Kelompok A -->
+            <div class="setup-team-box setup-team-a">
+              <div class="setup-team-badge badge-a">Kelompok 1 (Kiri)</div>
+              <label for="input-team-1" class="setup-field-label">Nama Kelompok A:</label>
+              <div class="setup-input-wrapper">
+                <input type="text" id="input-team-1" class="setup-text-input input-team-a" value="Kelompok Al-Khawarizmi" required maxlength="25" placeholder="Masukkan nama tim A...">
+              </div>
+              <span class="setup-team-hint">Tombol Bel: Klik Layar / Tekan Tombol <strong>A</strong></span>
+            </div>
+
+            <!-- Kelompok B -->
+            <div class="setup-team-box setup-team-b">
+              <div class="setup-team-badge badge-b">Kelompok 2 (Kanan)</div>
+              <label for="input-team-2" class="setup-field-label">Nama Kelompok B:</label>
+              <div class="setup-input-wrapper">
+                <input type="text" id="input-team-2" class="setup-text-input input-team-b" value="Kelompok Archimedes" required maxlength="25" placeholder="Masukkan nama tim B...">
+              </div>
+              <span class="setup-team-hint">Tombol Bel: Klik Layar / Tekan Tombol <strong>L</strong></span>
+            </div>
+          </div>
+
+          <!-- Bagian 2: Parameter Pertandingan -->
+          <div class="setup-section-title" style="margin-top: 22px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Aturan & Waktu Permainan</span>
+          </div>
+
+          <div class="setup-rules-grid">
+            <div class="setup-rule-box">
+              <label for="setup-rounds-select" class="setup-field-label">Banyak Soal per Pertandingan:</label>
+              <div class="setup-select-wrapper">
+                <select id="setup-rounds-select" class="setup-select-input">
+                  <option value="5">5 Soal (Pemanasan Cepat)</option>
+                  <option value="10" selected>10 Soal (Standar Kelas)</option>
+                  <option value="15">15 Soal (Tantangan Ekstra)</option>
+                </select>
+              </div>
+              <span class="setup-rule-hint">Total kesempatan mencetak poin</span>
+            </div>
+
+            <div class="setup-rule-box">
+              <label for="setup-timer-select" class="setup-field-label">Batas Waktu per Soal:</label>
+              <div class="setup-select-wrapper">
+                <select id="setup-timer-select" class="setup-select-input">
+                  <option value="120" selected>120 Detik (2 Menit - Standar)</option>
+                  <option value="90">90 Detik (1.5 Menit)</option>
+                  <option value="60">60 Detik (1 Menit - Cepat)</option>
+                  <option value="0">Tanpa Batas Waktu (Santai)</option>
+                </select>
+              </div>
+              <span class="setup-rule-hint">Maksimal durasi setiap soal kartu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer setup-modal-footer">
+          <button type="button" id="btn-cancel-setup" class="btn-secondary-lg">Batal</button>
+          <button type="submit" class="btn-primary-lg" style="padding: 12px 28px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Mulai Duel Permainan!</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 1B: KONFIRMASI KELUAR DARI ARENA PERMAINAN AKTIF
+       ==================================================================== -->
+  <div id="modal-confirm-exit-game" class="modal-overlay hidden">
+    <div class="modal-card modal-confirm-card">
+      <div class="modal-header">
+        <div class="confirm-header-wrap">
+          <div class="confirm-icon-danger">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div>
+            <h3>Keluar dari Arena Permainan?</h3>
+            <p class="modal-subtitle">Konfirmasi pembatalan sesi pertandingan yang sedang berlangsung.</p>
+          </div>
+        </div>
+        <button id="btn-close-confirm-exit" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-warning-box">
+          <p>Pertandingan antarkelompok saat ini sedang berlangsung aktif.</p>
+          <p style="margin-top: 8px; color: var(--text-secondary);">Jika Anda keluar ke menu lain sekarang, sesi duel ini akan <strong>dibatalkan dan dinyatakan berakhir</strong>.</p>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end; gap: 12px;">
+        <button id="btn-cancel-exit-match" class="btn-secondary-lg">
+          Lanjutkan Permainan
+        </button>
+        <button id="btn-confirm-exit-match" class="btn-danger-lg">
+          Ya, Keluar & Akhiri Duel
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 2: PEMBAHASAN JAWABAN & GARIS BILANGAN DINAMIS
+       ==================================================================== -->
+  <div id="modal-feedback" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="feedback-title">Hasil Jawaban</h3>
+      </div>
+      <div class="modal-body">
+        <div id="feedback-badge" class="feedback-badge correct">
+          +100 Poin
+        </div>
+        <div id="feedback-details"></div>
+        <div id="feedback-explanation"></div>
+        <div id="feedback-number-line"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-feedback-continue" class="btn-primary-lg">
+          Lanjut ke Soal Berikutnya ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 3: PERMAINAN SELESAI (GAME OVER)
+       ==================================================================== -->
+  <div id="modal-game-over" class="modal-overlay hidden">
+    <div class="modal-card" style="text-align: center;">
+      <div class="modal-header" style="justify-content: center;">
+        <h3>Pertandingan Duel Selesai!</h3>
+      </div>
+      <div class="modal-body">
+        <div id="game-over-winner" class="hero-title" style="font-size: 22px; margin-bottom: 20px;">
+          Selamat kepada Pemenang!
+        </div>
+        <div id="game-over-stats" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button id="btn-game-over-restart" class="btn-primary-lg">
+          Main Lagi
+        </button>
+        <button id="btn-game-over-leaderboard" class="btn-secondary-lg">
+          Lihat Papan Peringkat
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 4: MODE PRESENTASI PROYEKTOR GURU
+       ==================================================================== -->
+  <div id="modal-projector-mode" class="modal-overlay hidden">
+    <div class="modal-card modal-projector">
+      <div class="modal-header">
+        <h3>Mode Layar Proyektor TV / LCD Kelas</h3>
+        <button id="btn-close-projector" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p style="color: var(--text-secondary); margin-bottom: 12px;">Tampilkan kartu di layar proyektor untuk didiskusikan bersama seluruh siswa:</p>
+        
+        <div id="projector-card-stage"></div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; margin: 18px 0;">
+          <button id="btn-projector-draw" class="btn-secondary-lg">
+            Undi Kartu Baru
+          </button>
+          <button id="btn-projector-toggle-answer" class="btn-primary-lg">
+            Buka Kunci Jawaban & Pembahasan
+          </button>
+        </div>
+
+        <div id="projector-solution-box" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 5: FORMAT KARTU FISIK SIAP CETAK DENGAN ANIMASI 3D
+       ==================================================================== -->
+  <div id="modal-print-cards" class="modal-overlay hidden">
+    <div class="modal-card modal-print-card-box" style="max-width: 980px;">
+      <div class="modal-header modal-print-header-sticky">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button id="btn-back-print-cards" class="btn-secondary-lg btn-modal-back" title="Kembali ke halaman sebelumnya">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Kembali</span>
+          </button>
+          <div>
+            <h3 style="font-size: 17px; margin-bottom: 2px;">Format Kartu Fisik Siap Cetak (A4)</h3>
+            <p style="font-size: 12px; color: var(--text-muted);">Format presisi A4 dengan garis putus-putus untuk digunting dan dimainkan luring.</p>
+          </div>
+        </div>
+        <button id="btn-close-print-cards" class="modal-close-btn" title="Tutup Jendela">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Toolbar Kontrol Cetak & Animasi Flip -->
+        <div class="print-cards-toolbar">
+          <div class="print-filters-group">
+            <button class="print-filter-btn active" data-filter="all">Semua Kartu (28)</button>
+            <button class="print-filter-btn" data-filter="pos">Positif (+1 s.d +10)</button>
+            <button class="print-filter-btn" data-filter="neg">Negatif (-1 s.d -10)</button>
+            <button class="print-filter-btn" data-filter="op">Operasi (+, -, ×, ÷)</button>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-flip-preview-cards" class="btn-secondary-lg" style="padding: 7px 14px; font-size: 13px;">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              <span>Balik Sisi Belakang (3D Flip)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wadah Kartu Realistis -->
+        <div id="printable-cards-sheet"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button id="btn-cancel-print-modal" class="btn-secondary-lg">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Kembali ke Menu Utama</span>
+        </button>
+        <button id="btn-do-print" class="btn-primary-lg" style="padding: 11px 22px;">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Buka Halaman Siap Cetak (A4 / Simpan PDF)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Footer Situs -->
+  <footer class="site-footer">
+    <p>KartuMath – Petualangan Bilangan Bulat © 2026. Media Pembelajaran Matematika SMP Kelas VII.</p>
+  </footer>
+
+  <!-- Script Modular -->
+  <script src="js/audio.js"></script>
+  <script src="js/solution.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
