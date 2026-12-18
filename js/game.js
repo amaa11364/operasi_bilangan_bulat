@@ -337,6 +337,8 @@ class GameEngine {
         this.showFeedbackModal({
           isCorrect: false,
           userAns: `${team.name}: ${isNumber ? parsedAns : rawAns}`,
+          rawUserAns: isNumber ? parsedAns : null,
+          question: this.currentQuestion,
           solution: this.currentQuestion.solution
         });
       }
@@ -500,7 +502,17 @@ class GameEngine {
       titleEl.innerText = 'Soal Belum Terjawab dengan Tepat';
       badgeEl.className = 'feedback-badge wrong';
       badgeEl.innerHTML = `Kunci Jawaban Benar: <strong>${sol.result > 0 ? '+' + sol.result : sol.result}</strong>`;
-      detailsEl.innerHTML = `<p class="encouragement-text">${data.userAns}. Perhatikan pembahasan langkah demi langkah di bawah ini:</p>`;
+      let misNote = '';
+      if (data.rawUserAns !== null && data.rawUserAns !== undefined && data.question && window.MisconceptionDetector) {
+        const analysis = window.MisconceptionDetector.analyze(
+          { a: data.question.a, op: data.question.op, b: data.question.b, result: sol.result },
+          data.rawUserAns
+        );
+        if (analysis && analysis.detected) {
+          misNote = `<div class="pf-misconception-card" style="margin-top:10px;"><div class="pf-mis-header">🔍 Catatan Miskonsepsi: ${analysis.title}</div><p class="pf-mis-tip">${analysis.message}</p></div>`;
+        }
+      }
+      detailsEl.innerHTML = `<p class="encouragement-text">${data.userAns}. Perhatikan pembahasan langkah demi langkah di bawah ini:</p>${misNote}`;
     }
 
     let stepsHtml = `<div class="solution-box"><h4 class="sol-title">Pembahasan: ${sol.ruleTitle}</h4><ol class="step-list">`;

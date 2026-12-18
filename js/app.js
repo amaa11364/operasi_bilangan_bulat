@@ -24,9 +24,13 @@ class KartuMathApp {
     this.initConfetti();
     this.renderLeaderboard();
 
-    // Inisialisasi materi & guru
+    // Inisialisasi materi, simulasi, aturan tanda, latihan, & guru
     if (window.MaterialsManager) window.MaterialsManager.init();
+    if (window.StepSimulator) window.StepSimulator.init();
+    if (window.SignRulesManager) window.SignRulesManager.init();
+    if (window.PracticeManager) window.PracticeManager.init();
     if (window.TeacherDashboard) window.TeacherDashboard.init();
+    this.bindPresentationMode();
 
     this.navigate('home');
   }
@@ -114,6 +118,35 @@ class KartuMathApp {
     });
 
     updateBtn();
+  }
+
+  /**
+   * Mode Presentasi Daring (Google Meet / Proyektor - Teks Besar & Minim Distraksi)
+   */
+  bindPresentationMode() {
+    const btnPres = document.getElementById('btn-presentation-toggle');
+    const exitBar = document.getElementById('presentation-exit-bar');
+    const btnExitPres = document.getElementById('btn-exit-presentation');
+    if (!btnPres) return;
+
+    const setPresentation = (active) => {
+      document.body.classList.toggle('presentation-mode', active);
+      btnPres.classList.toggle('active', active);
+      if (exitBar) exitBar.classList.toggle('hidden', !active);
+    };
+
+    btnPres.addEventListener('click', () => {
+      const nextState = !document.body.classList.contains('presentation-mode');
+      setPresentation(nextState);
+      if (window.soundManager) window.soundManager.playClick();
+    });
+
+    if (btnExitPres) {
+      btnExitPres.addEventListener('click', () => {
+        setPresentation(false);
+        if (window.soundManager) window.soundManager.playClick();
+      });
+    }
   }
 
   /**

@@ -45,6 +45,22 @@
           <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span>Pelajari Materi</span>
         </button>
+        <button class="nav-btn" data-target-view="simulasi">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Simulasi</span>
+        </button>
+        <button class="nav-btn" data-target-view="aturan-tanda">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+          <span>Aturan Tanda</span>
+        </button>
+        <button class="nav-btn" data-target-view="latihan">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Latihan</span>
+        </button>
+        <button class="nav-btn" data-target-view="rangkuman">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="13" y2="16"></line></svg>
+          <span>Rangkuman</span>
+        </button>
         <button class="nav-btn" data-target-view="game">
           <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><path d="M15 12h.01M18 10h.01M18 14h.01"></path></svg>
           <span>Arena Duel Kartu</span>
@@ -64,6 +80,10 @@
       </nav>
 
       <div class="header-actions">
+        <button id="btn-presentation-toggle" class="btn-icon-soft" title="Mode Presentasi Google Meet (Teks Besar & Minim Distraksi)">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Presentasi</span>
+        </button>
         <button id="btn-tv-mode-toggle" class="btn-icon-soft" title="Mode TV Kelas / Layar Penuh">
           <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <span>Mode TV</span>
@@ -75,6 +95,15 @@
       </div>
     </div>
   </header>
+
+  <!-- Bar Kontrol Mode Presentasi (Tampil hanya saat Mode Presentasi Google Meet aktif) -->
+  <div id="presentation-exit-bar" class="presentation-exit-bar hidden">
+    <div class="pres-bar-left">
+      <span class="pres-live-dot"></span>
+      <span><strong>Mode Presentasi Daring Aktif</strong> — Tampilan diperbesar &amp; minim distraksi untuk berbagi layar</span>
+    </div>
+    <button id="btn-exit-presentation" class="btn-pres-exit">Keluar Mode Presentasi</button>
+  </div>
 
   <!-- Konten Utama Aplikasi (Single Page Views) -->
   <main class="app-container">
@@ -173,152 +202,1222 @@
           <p>Hilangkan kekeliruan fatal pada pengurangan bilangan negatif dengan memahami konsep penjumlahan dengan lawan bilangannya, serta visualisasi mutlak arah pada garis bilangan.</p>
         </div>
       </div>
+
+      <!-- Pusat Modul Belajar Interaktif Baru (Daring & Mandiri) -->
+      <div class="home-learning-hub">
+        <div class="hub-header-row">
+          <div>
+            <h3>Jalur Belajar Interaktif Siswa Kelas VII</h3>
+            <p>Pelajari konsep langkah demi langkah, kuasai aturan tanda, lalu uji pemahamanmu secara mandiri.</p>
+          </div>
+        </div>
+        <div class="hub-cards-grid">
+          <button class="hub-card hub-blue" data-target-view="simulasi">
+            <span class="hub-step-tag">Langkah 1</span>
+            <h4>Simulasi Langkah demi Langkah</h4>
+            <p>Masukkan operasi bilangan bulat dan lihat animasi panah bergerak bertahap di garis bilangan.</p>
+            <span class="hub-cta">Buka Simulasi ➔</span>
+          </button>
+          <button class="hub-card hub-green" data-target-view="aturan-tanda">
+            <span class="hub-step-tag">Langkah 2</span>
+            <h4>Rahasia Aturan Tanda</h4>
+            <p>Pahami aturan (+), (-), (×), (÷) dengan contoh soal, ilustrasi visual, dan Lab Uji Tanda.</p>
+            <span class="hub-cta">Pelajari Aturan ➔</span>
+          </button>
+          <button class="hub-card hub-purple" data-target-view="latihan">
+            <span class="hub-step-tag">Langkah 3</span>
+            <h4>Latihan Soal Mandiri</h4>
+            <p>32+ soal acak (Mudah–Sulit) dilengkapi deteksi miskonsepsi edukatif &amp; pembahasan otomatis.</p>
+            <span class="hub-cta">Mulai Latihan ➔</span>
+          </button>
+          <button class="hub-card hub-amber" data-target-view="rangkuman">
+            <span class="hub-step-tag">Langkah 4</span>
+            <h4>Rangkuman Visual</h4>
+            <p>Infografis lengkap materi bilangan bulat untuk dipelajari ulang atau dibagikan di Google Meet.</p>
+            <span class="hub-cta">Lihat Rangkuman ➔</span>
+          </button>
+        </div>
+      </div>
     </section>
 
 
     <!-- ====================================================================
-         VIEW 2: HALAMAN MATERI (LEARNING & INTERACTIVE NUMBER LINE)
+         VIEW 2: HALAMAN MATERI (1. MATERI DASAR -> 2. SIMULASI INTERAKTIF)
          ==================================================================== -->
     <section id="view-materi" class="view-section hidden">
       <div class="materi-header-box">
         <h2>Modul Pembelajaran: Bilangan Bulat</h2>
-        <p>Pahami fondasi dasar arah dan nilai mutlak sebelum memulai duel kartu matematika.</p>
+        <p>Pelajari materi dasar bilangan bulat terlebih dahulu, lalu lanjutkan ke simulasi dan ilustrasi interaktif untuk memperkuat pemahamanmu.</p>
       </div>
 
-      <div class="materi-grid-two">
-        <div class="info-card-box pos-tint">
-          <h3>A. Bilangan Bulat Positif</h3>
-          <p>
-            Bilangan yang nilainya <strong>lebih besar dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kanan angka 0</strong>.
-          </p>
-          <div class="example-tag-list">
-            <span class="example-tag pos-tag">+1</span>
-            <span class="example-tag pos-tag">+2</span>
-            <span class="example-tag pos-tag">+5</span>
-            <span class="example-tag pos-tag">+10</span>
+      <!-- Indikator Alur Pembelajaran -->
+      <div class="materi-flow-bar">
+        <a href="#materi-dasar-section" class="materi-flow-pill active" id="flow-pill-dasar">
+          <span class="flow-step-num">1</span>
+          <span>Materi Dasar (Bab A–F)</span>
+        </a>
+        <span class="materi-flow-arrow">➔</span>
+        <a href="#materi-simulasi-section" class="materi-flow-pill" id="flow-pill-simulasi">
+          <span class="flow-step-num">2</span>
+          <span>Simulasi &amp; Ilustrasi Interaktif</span>
+        </a>
+      </div>
+
+      <!-- ================================================================
+           TAHAP 1: MATERI DASAR (BUKU DIGITAL INTERAKTIF BAB A - F)
+           ================================================================ -->
+      <div id="materi-dasar-section" class="ebook-container">
+        <div class="ebook-topbar">
+          <div class="ebook-topbar-title">
+            <span class="ebook-badge">Tahap 1 • Buku Digital Interaktif</span>
+            <h3>Materi Teori Dasar Operasi Bilangan Bulat</h3>
+          </div>
+          <div class="ebook-topbar-actions">
+            <span id="ebook-progress-label" class="ebook-progress-label">Bab 1 dari 6</span>
+            <button type="button" id="btn-ebook-toggle-all" class="btn-secondary-lg ebook-toggle-all-btn">
+              Tampilkan Semua Bab
+            </button>
           </div>
         </div>
 
-        <div class="info-card-box neg-tint">
-          <h3>B. Bilangan Bulat Negatif</h3>
-          <p>
-            Bilangan yang nilainya <strong>lebih kecil dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kiri angka 0</strong>. Ditandai dengan tanda minus (-).
-          </p>
-          <div class="example-tag-list">
-            <span class="example-tag neg-tag">-1</span>
-            <span class="example-tag neg-tag">-2</span>
-            <span class="example-tag neg-tag">-5</span>
-            <span class="example-tag neg-tag">-10</span>
+        <!-- Navigasi Antar-Submateri -->
+        <div class="ebook-nav-tabs" role="tablist" aria-label="Navigasi Submateri Bilangan Bulat">
+          <button type="button" class="ebook-tab-btn active" data-chapter="0">A. Pengenalan</button>
+          <button type="button" class="ebook-tab-btn" data-chapter="1">B. Garis Bilangan</button>
+          <button type="button" class="ebook-tab-btn" data-chapter="2">C. Penjumlahan</button>
+          <button type="button" class="ebook-tab-btn" data-chapter="3">D. Pengurangan</button>
+          <button type="button" class="ebook-tab-btn" data-chapter="4">E. Perkalian</button>
+          <button type="button" class="ebook-tab-btn" data-chapter="5">F. Pembagian</button>
+        </div>
+
+        <!-- KONTEN BAB A: PENGENALAN BILANGAN BULAT -->
+        <article class="ebook-chapter" data-chapter="0">
+          <div class="ebook-chapter-header theme-blue">
+            <span class="chapter-code">Subbab A</span>
+            <h4>Pengenalan Bilangan Bulat</h4>
+            <p>Mengenal bilangan bulat positif, nol, dan bilangan bulat negatif beserta penerapannya di sekitar kita.</p>
           </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Pengertian Bilangan Bulat</h5>
+              <p>
+                <strong>Bilangan bulat</strong> adalah kumpulan bilangan yang nilainya utuh (tidak terpecah atau berkoma), yang terdiri atas <strong>bilangan bulat negatif</strong>, <strong>angka nol (0)</strong>, dan <strong>bilangan bulat positif</strong>.
+              </p>
+              <div class="ebook-set-strip">
+                <span class="set-dots">...</span>
+                <span class="set-chip neg">-4</span>
+                <span class="set-chip neg">-3</span>
+                <span class="set-chip neg">-2</span>
+                <span class="set-chip neg">-1</span>
+                <span class="set-chip zero">0</span>
+                <span class="set-chip pos">+1</span>
+                <span class="set-chip pos">+2</span>
+                <span class="set-chip pos">+3</span>
+                <span class="set-chip pos">+4</span>
+                <span class="set-dots">...</span>
+              </div>
+              <p class="ebook-subnote">Catatan: Bilangan seperti <code>1/2</code>, <code>0,75</code>, atau <code>-3,5</code> bukan bilangan bulat karena memiliki bagian pecahan/desimal.</p>
+            </div>
+
+            <div class="ebook-three-cards">
+              <div class="ebook-mini-card pos">
+                <h6>Bilangan Bulat Positif (+)</h6>
+                <p>Nilainya <strong>lebih besar dari 0</strong>. Digunakan untuk menyatakan pertambahan, ketinggian, suhu hangat, atau keuntungan. Contoh: <code>1, 2, 5, 20</code>.</p>
+              </div>
+              <div class="ebook-mini-card zero">
+                <h6>Bilangan Nol (0)</h6>
+                <p>Bilangan <strong>netral</strong> (bukan positif dan bukan negatif). Berfungsi sebagai titik awal atau batas pemisah, misalnya suhu <code>0°C</code> dan permukaan laut <code>0 m</code>.</p>
+              </div>
+              <div class="ebook-mini-card neg">
+                <h6>Bilangan Bulat Negatif (-)</h6>
+                <p>Nilainya <strong>lebih kecil dari 0</strong>. Ditandai dengan tanda minus (<code>-</code>). Digunakan untuk menyatakan suhu di bawah nol, kedalaman laut, atau kerugian. Contoh: <code>-1, -4, -15</code>.</p>
+              </div>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Contoh Bilangan Bulat dalam Kehidupan Sehari-hari</h5>
+              <ul class="ebook-bullet-list">
+                <li><strong>Suhu Udara:</strong> Suhu siang hari mencapai <code>+30°C</code> (positif), titik beku air <code>0°C</code>, sedangkan suhu di dalam lemari pembeku es mencapai <code>-8°C</code> (negatif).</li>
+                <li><strong>Ketinggian &amp; Kedalaman Laut:</strong> Puncak bukit berada pada ketinggian <code>+250 m</code> di atas permukaan laut, sedangkan kapal selam menyelam pada kedalaman <code>-120 m</code> di bawah permukaan laut.</li>
+                <li><strong>Keuangan:</strong> Pedagang mendapat untung <code>+Rp50.000</code> (positif), sedangkan jika merugi Rp20.000 dicatat sebagai <code>-Rp20.000</code> (negatif).</li>
+                <li><strong>Lantai Gedung:</strong> Lantai <code>4</code> berada di atas tanah, lobi dasar adalah <code>0</code>, dan lantai parkir bawah tanah (basement) ditulis <code>-2</code>.</li>
+              </ul>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>3. Perbedaan Bilangan Positif dan Negatif</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Pembeda</th>
+                      <th>Bilangan Positif (+)</th>
+                      <th>Bilangan Negatif (-)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Nilai terhadap 0</strong></td>
+                      <td>Lebih besar dari nol (<code>&gt; 0</code>)</td>
+                      <td>Lebih kecil dari nol (<code>&lt; 0</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Penulisan Tanda</strong></td>
+                      <td>Boleh ditulis <code>+5</code> atau cukup <code>5</code></td>
+                      <td>Wajib memakai tanda minus, misal <code>-5</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Makna Nilai</strong></td>
+                      <td>Makin besar angkanya, nilainya makin besar (<code>10 &gt; 3</code>)</td>
+                      <td>Makin besar angkanya, nilainya makin kecil (<code>-10 &lt; -3</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Posisi di Garis Bilangan</strong></td>
+                      <td>Di sebelah <strong>kanan</strong> angka 0</td>
+                      <td>Di sebelah <strong>kiri</strong> angka 0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">📌 Hal Penting</div>
+              <p>Tanda positif (<code>+</code>) sering tidak ditulis pada bilangan (<code>+7</code> sama dengan <code>7</code>), tetapi tanda negatif (<code>-</code>) <strong>tidak boleh dihilangkan</strong> karena mengubah arti dan besar nilainya.</p>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal:</strong> Suhu di luar rumah tercatat <code>24°C</code>, sedangkan suhu di ruang pendingin daging adalah <code>6°C</code> di bawah nol. Tuliskan kedua suhu tersebut dalam bentuk bilangan bulat dan jelaskan artinya!</p>
+              <ol class="ex-steps">
+                <li><strong>Langkah 1:</strong> Suhu di luar rumah (<code>24°C</code>) berada di atas titik beku 0°C, sehingga ditulis sebagai bilangan bulat positif <strong>+24</strong> (atau <strong>24</strong>).</li>
+                <li><strong>Langkah 2:</strong> Suhu <code>6°C</code> di bawah nol berarti lebih rendah dari 0°C, sehingga ditulis sebagai bilangan bulat negatif <strong>-6</strong>.</li>
+                <li><strong>Langkah 3:</strong> Bandingkan nilainya: bilangan positif selalu lebih besar dari bilangan negatif, sehingga <strong>+24 &gt; -6</strong>.</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Bilangan bulat terdiri dari bilangan negatif (di bawah/kiri 0), nol (titik acuan), dan bilangan positif (di atas/kanan 0).
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- KONTEN BAB B: MENGENAL GARIS BILANGAN -->
+        <article class="ebook-chapter hidden" data-chapter="1">
+          <div class="ebook-chapter-header theme-green">
+            <span class="chapter-code">Subbab B</span>
+            <h4>Mengenal Garis Bilangan</h4>
+            <p>Memahami posisi bilangan, arah kanan dan kiri, serta cara membandingkan dua bilangan bulat.</p>
+          </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Pengertian Garis Bilangan</h5>
+              <p>
+                <strong>Garis bilangan</strong> adalah sebuah garis lurus mendatar yang memiliki titik-titik berjarak sama untuk meletakkan bilangan secara berurutan dari nilai terkecil di sebelah kiri hingga nilai terbesar di sebelah kanan.
+              </p>
+              <div class="ebook-svg-box">
+                <svg viewBox="0 0 680 120" class="ebook-nl-svg" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="30" y1="62" x2="650" y2="62" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                  <polygon points="22,62 34,56 34,68" fill="#64748B"/>
+                  <polygon points="658,62 646,56 646,68" fill="#64748B"/>
+                  <text x="155" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#A13430">◀ Ke KIRI: Nilai Makin KECIL</text>
+                  <text x="525" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#23693F">Ke KANAN: Nilai Makin BESAR ▶</text>
+                  <g font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+                    <circle cx="70" cy="62" r="5" fill="#DE6B6B"/><text x="70" y="88" fill="#A13430">-7</text>
+                    <circle cx="115" cy="62" r="4" fill="#94A3B8"/><text x="115" y="88" fill="#A13430">-6</text>
+                    <circle cx="160" cy="62" r="4" fill="#94A3B8"/><text x="160" y="88" fill="#A13430">-5</text>
+                    <circle cx="205" cy="62" r="4" fill="#94A3B8"/><text x="205" y="88" fill="#A13430">-4</text>
+                    <circle cx="250" cy="62" r="6" fill="#2563EB"/><text x="250" y="88" fill="#1E40AF" font-weight="800">-3</text>
+                    <circle cx="295" cy="62" r="4" fill="#94A3B8"/><text x="295" y="88" fill="#A13430">-2</text>
+                    <circle cx="340" cy="62" r="4" fill="#94A3B8"/><text x="340" y="88" fill="#A13430">-1</text>
+                    <circle cx="385" cy="62" r="6" fill="#0F172A"/><text x="385" y="88" fill="#0F172A" font-size="13" font-weight="800">0</text>
+                    <circle cx="430" cy="62" r="4" fill="#94A3B8"/><text x="430" y="88" fill="#23693F">+1</text>
+                    <circle cx="475" cy="62" r="4" fill="#94A3B8"/><text x="475" y="88" fill="#23693F">+2</text>
+                    <circle cx="520" cy="62" r="4" fill="#94A3B8"/><text x="520" y="88" fill="#23693F">+3</text>
+                    <circle cx="565" cy="62" r="4" fill="#94A3B8"/><text x="565" y="88" fill="#23693F">+4</text>
+                    <circle cx="610" cy="62" r="4" fill="#94A3B8"/><text x="610" y="88" fill="#23693F">+5</text>
+                  </g>
+                  <path d="M 70 50 Q 160 28 250 50" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="160" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">-3 berada di kanan -7, sehingga -3 &gt; -7</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Posisi Bilangan, Arah Kanan–Kiri, dan Cara Membandingkan</h5>
+              <ul class="ebook-bullet-list">
+                <li><strong>Posisi terhadap 0:</strong> Bilangan positif selalu di <strong>kanan 0</strong>, sedangkan bilangan negatif selalu di <strong>kiri 0</strong>.</li>
+                <li><strong>Aturan Arah:</strong> Melangkah ke <strong>kanan</strong> membuat nilai bertambah besar. Melangkah ke <strong>kiri</strong> membuat nilai berkurang (makin kecil).</li>
+                <li><strong>Membandingkan Dua Bilangan:</strong> Bilangan yang posisinya lebih ke <strong>kanan</strong> selalu memiliki nilai yang <strong>lebih besar</strong> (<code>&gt;</code>).</li>
+              </ul>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">💡 Mengapa -3 Lebih Besar daripada -7?</div>
+              <p>
+                Meskipun angka <code>7</code> lebih besar dari <code>3</code>, pada bilangan negatif tanda minus membalik jaraknya ke kiri nol. Pada garis bilangan, <strong>-3 lebih dekat ke 0</strong> dan berada di <strong>sebelah kanan -7</strong>. Bayangkan suhu: suhu <code>-3°C</code> lebih hangat daripada suhu <code>-7°C</code>. Oleh karena itu, <strong>-3 &gt; -7</strong>.
+              </p>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>3. Ringkasan Aturan Membandingkan Bilangan Bulat</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Jenis Perbandingan</th>
+                      <th>Aturan Mudah</th>
+                      <th>Contoh</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Positif vs Negatif</td>
+                      <td>Bilangan positif selalu lebih besar dari bilangan negatif</td>
+                      <td><code>1 &gt; -100</code></td>
+                    </tr>
+                    <tr>
+                      <td>Positif vs Positif</td>
+                      <td>Angka lebih besar nilainya lebih besar (lebih ke kanan)</td>
+                      <td><code>8 &gt; 3</code></td>
+                    </tr>
+                    <tr>
+                      <td>Negatif vs Negatif</td>
+                      <td>Yang lebih dekat ke 0 (di kanan) nilainya lebih besar</td>
+                      <td><code>-3 &gt; -7</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal:</strong> Bandingkan <code>-7</code> dan <code>-3</code>, lalu urutkan bilangan <code>2, -7, 0, -3, 5</code> dari yang terkecil hingga terbesar!</p>
+              <ol class="ex-steps">
+                <li><strong>Langkah 1:</strong> Tentukan posisi bilangan negatif: <code>-7</code> berada 7 langkah di kiri 0, sedangkan <code>-3</code> hanya 3 langkah di kiri 0.</li>
+                <li><strong>Langkah 2:</strong> Karena <code>-7</code> lebih jauh di kiri daripada <code>-3</code>, maka <code>-7 &lt; -3</code> (atau <code>-3 &gt; -7</code>).</li>
+                <li><strong>Langkah 3:</strong> Urutkan dari kiri ke kanan pada garis bilangan: <strong>-7, -3, 0, 2, 5</strong>.</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Pada garis bilangan, posisi lebih ke kanan selalu lebih besar; jadi untuk bilangan negatif, yang lebih dekat ke 0 nilainya lebih besar (<code>-3 &gt; -7</code>).
+              </div>
+              <button type="button" class="btn-link-sim-inline" data-sim-jump="line" data-start="-3">
+                Coba Geser Pin di Garis Bilangan Interaktif ↓
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KONTEN BAB C: PENJUMLAHAN BILANGAN BULAT -->
+        <article class="ebook-chapter hidden" data-chapter="2">
+          <div class="ebook-chapter-header theme-purple">
+            <span class="chapter-code">Subbab C</span>
+            <h4>Penjumlahan Bilangan Bulat</h4>
+            <p>Memahami makna penjumlahan dua bilangan bertanda sama maupun berbeda pada garis bilangan.</p>
+          </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Konsep Dasar Penjumlahan</h5>
+              <p>
+                Pada garis bilangan, penjumlahan berarti menggabungkan pergerakan secara berurutan dari titik awal:
+                <strong>menambah bilangan positif</strong> artinya melangkah ke <strong>kanan (+)</strong>, sedangkan <strong>menambah bilangan negatif</strong> artinya melangkah ke <strong>kiri (-)</strong>.
+              </p>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Empat Kombinasi Penjumlahan Bilangan Bulat</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Kombinasi Tanda</th>
+                      <th>Aturan &amp; Arah di Garis Bilangan</th>
+                      <th>Contoh</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Positif + Positif</strong></td>
+                      <td>Dari kanan 0, melangkah lagi ke kanan. Jumlahkan nilainya, hasil <strong>positif (+)</strong>.</td>
+                      <td><code>4 + 3 = 7</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Negatif + Negatif</strong></td>
+                      <td>Dari kiri 0, melangkah lagi ke kiri. Jumlahkan angkanya, hasil tetap <strong>negatif (-)</strong>.</td>
+                      <td><code>(-4) + (-3) = -7</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Positif + Negatif</strong></td>
+                      <td>Dari kanan 0, berbalik ke kiri. Cari selisih angkanya, tanda ikut angka yang lebih besar.</td>
+                      <td><code>3 + (-5) = -2</code><br><code>7 + (-2) = 5</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Negatif + Positif</strong></td>
+                      <td>Dari kiri 0, melangkah ke kanan. Cari selisih angkanya, tanda ikut angka yang lebih besar.</td>
+                      <td><code>(-8) + 3 = -5</code><br><code>(-3) + 5 = 2</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">📌 Rumus &amp; Aturan Kunci Penjumlahan</div>
+              <p>
+                1) <strong>Tanda Sama</strong>: Jumlahkan nilai angkanya, lalu pertahankan tandanya.<br>
+                2) <strong>Tanda Berbeda</strong>: Kurangkan angka yang besar dengan angka yang kecil (selisih nilai mutlak), lalu tanda hasil mengikuti bilangan yang angkanya paling besar!
+              </p>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal 1 (Tanda Sama):</strong> Hitunglah <code>(-4) + (-3)</code><br><strong>Soal 2 (Tanda Berbeda):</strong> Hitunglah <code>(-8) + 5</code></p>
+              <ol class="ex-steps">
+                <li><strong>Penyelesaian Soal 1:</strong> Kedua bilangan sama-sama negatif. Jumlahkan angkanya: <code>4 + 3 = 7</code>. Karena keduanya negatif (bergerak ke kiri lalu ke kiri lagi), hasilnya tetap negatif: <strong>-7</strong>.</li>
+                <li><strong>Penyelesaian Soal 2:</strong> Posisi awal di <code>-8</code>, lalu ditambah <code>+5</code> (bergerak 5 langkah ke kanan).</li>
+                <li>Karena berbeda tanda, hitung selisih nilai mutlaknya: <code>8 - 5 = 3</code>.</li>
+                <li>Angka <code>8</code> lebih besar daripada <code>5</code> dan bertanda negatif, sehingga hasilnya mengikuti tanda negatif: <strong>-3</strong>.</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Penjumlahan bertanda sama memperbesar nilai sesuai tandanya, sedangkan penjumlahan berbeda tanda menghasilkan selisih kedua angka dengan tanda milik angka terbesar.
+              </div>
+              <button type="button" class="btn-link-sim-inline" data-sim-jump="jump" data-start="-3" data-op="+" data-steps="5">
+                Coba Simulasikan (-3) + 5 pada Garis Bilangan di Bawah ↓
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KONTEN BAB D: PENGURANGAN BILANGAN BULAT -->
+        <article class="ebook-chapter hidden" data-chapter="3">
+          <div class="ebook-chapter-header theme-coral">
+            <span class="chapter-code">Subbab D</span>
+            <h4>Pengurangan Bilangan Bulat</h4>
+            <p>Memahami arah pengurangan dan rahasia mengapa mengurangi bilangan negatif sama dengan menambah.</p>
+          </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Pengertian Pengurangan &amp; Konsep Mengurangi Bilangan Negatif</h5>
+              <p>
+                Pengurangan pada garis bilangan berarti melangkah ke arah yang berlawanan dari penjumlahan. Secara umum, <strong>mengurangi suatu bilangan sama dengan menjumlahkan dengan lawan bilangan tersebut</strong> (<code>a - b = a + (-b)</code>).
+              </p>
+              <p style="margin-top: 8px;">
+                Mengapa <strong>mengurangi bilangan negatif sama dengan menambahkan bilangan positif</strong>? Karena tanda kurang (<code>-</code>) artinya berbalik arah, dan bilangan negatif juga berarah ke kiri. Ketika kamu membalik arah dari sesuatu yang mengarah ke kiri, hasilnya justru bergerak <strong>ke kanan (+)</strong>! (Sama seperti saat beban utang dikurangi/dihapus, keadaanmu bertambah positif).
+              </p>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">📌 Rumus Emas Pengurangan</div>
+              <p>
+                <strong>a - (-b) = a + b</strong><br>
+                Setiap kali tanda kurang bertemu langsung dengan bilangan negatif, seperti <code>5 - (-3)</code>, ubah menjadi penjumlahan bilangan positif: <code>5 + 3 = 8</code>!
+              </p>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Empat Kombinasi Pengurangan Bilangan Bulat</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Kombinasi</th>
+                      <th>Cara Berpikir &amp; Perubahan Bentuk</th>
+                      <th>Contoh</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Positif - Positif</strong></td>
+                      <td>Bergerak ke kiri. Jika pengurang lebih besar, hasilnya melewati 0 menjadi negatif.</td>
+                      <td><code>8 - 3 = 5</code><br><code>2 - 5 = -3</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Positif - Negatif</strong></td>
+                      <td>Mengurangi negatif = menambah positif (<code>a - (-b) = a + b</code>).</td>
+                      <td><code>5 - (-3) = 5 + 3 = 8</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Negatif - Positif</strong></td>
+                      <td>Dari posisi negatif, bergerak ke kiri lagi (makin negatif).</td>
+                      <td><code>(-4) - 3 = (-4) + (-3) = -7</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Negatif - Negatif</strong></td>
+                      <td>Mengurangi negatif = menambah positif; bergerak ke kanan dari posisi negatif.</td>
+                      <td><code>(-6) - (-4) = (-6) + 4 = -2</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal 1:</strong> Tentukan hasil dari <code>5 - (-3)</code><br><strong>Soal 2:</strong> Tentukan hasil dari <code>(-6) - (-4)</code></p>
+              <ol class="ex-steps">
+                <li><strong>Soal 1 — Langkah 1:</strong> Perhatikan bentuk <code>- (-3)</code>. Mengurangi bilangan negatif sama dengan menambahkan bilangan positif <code>+3</code>.</li>
+                <li><strong>Soal 1 — Langkah 2:</strong> Ubah soal menjadi <code>5 + 3 = 8</code>. Jadi hasilnya <strong>8</strong>.</li>
+                <li><strong>Soal 2 — Langkah 1:</strong> Pada <code>(-6) - (-4)</code>, ubah pengurangan negatif <code>- (-4)</code> menjadi <code>+ 4</code>, sehingga menjadi <code>(-6) + 4</code>.</li>
+                <li><strong>Soal 2 — Langkah 2:</strong> Dari <code>-6</code> bergerak 4 langkah ke kanan (atau selisih <code>6 - 4 = 2</code> mengikuti tanda <code>-6</code>), hasilnya <strong>-2</strong>.</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Pengurangan positif menggeser ke kiri, sedangkan mengurangi bilangan negatif sama dengan menambah bilangan positif (<code>a - (-b) = a + b</code>).
+              </div>
+              <button type="button" class="btn-link-sim-inline" data-sim-jump="jump" data-start="2" data-op="-" data-steps="5">
+                Coba Simulasikan 2 - 5 pada Garis Bilangan di Bawah ↓
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KONTEN BAB E: PERKALIAN BILANGAN BULAT -->
+        <article class="ebook-chapter hidden" data-chapter="4">
+          <div class="ebook-chapter-header theme-amber">
+            <span class="chapter-code">Subbab E</span>
+            <h4>Perkalian Bilangan Bulat</h4>
+            <p>Memahami perkalian sebagai penjumlahan berulang dan aturan tanda pada keempat kombinasi.</p>
+          </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Pengertian &amp; Hubungan dengan Penjumlahan Berulang</h5>
+              <p>
+                <strong>Perkalian</strong> adalah operasi <strong>penjumlahan berulang</strong> dari bilangan yang sama.
+              </p>
+              <ul class="ebook-bullet-list">
+                <li><code>3 × 4</code> berarti menjumlahkan <code>4</code> sebanyak 3 kali: <code>4 + 4 + 4 = 12</code>.</li>
+                <li><code>3 × (-4)</code> berarti menjumlahkan <code>(-4)</code> sebanyak 3 kali: <code>(-4) + (-4) + (-4) = -12</code>.</li>
+                <li>Jika bilangan pertama negatif, seperti <code>(-3) × (-4)</code>, tanda minus di depan berarti <strong>kebalikan (lawan)</strong> dari <code>3 × (-4)</code>. Karena lawan dari <code>-12</code> adalah <code>+12</code>, maka <code>(-3) × (-4) = 12</code>!</li>
+              </ul>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Tabel Aturan Tanda Perkalian (Keempat Kombinasi)</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Kombinasi Tanda</th>
+                      <th>Hasil Tanda</th>
+                      <th>Contoh Soal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Positif (<code>+</code>) × Positif (<code>+</code>)</td>
+                      <td><span class="tbl-pill pos">Positif (+)</span></td>
+                      <td><code>4 × 5 = +20</code></td>
+                    </tr>
+                    <tr>
+                      <td>Positif (<code>+</code>) × Negatif (<code>-</code>)</td>
+                      <td><span class="tbl-pill neg">Negatif (-)</span></td>
+                      <td><code>4 × (-5) = -20</code></td>
+                    </tr>
+                    <tr>
+                      <td>Negatif (<code>-</code>) × Positif (<code>+</code>)</td>
+                      <td><span class="tbl-pill neg">Negatif (-)</span></td>
+                      <td><code>(-4) × 5 = -20</code></td>
+                    </tr>
+                    <tr>
+                      <td>Negatif (<code>-</code>) × Negatif (<code>-</code>)</td>
+                      <td><span class="tbl-pill pos">Positif (+)</span></td>
+                      <td><code>(-4) × (-5) = +20</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">📌 Rumus Cepat Perkalian Tanda</div>
+              <p>
+                Kalikan angkanya terlebih dahulu, lalu tentukan tandanya:<br>
+                • Tanda <strong>SAMA</strong> (<code>+ × +</code> atau <code>- × -</code>) ➔ Hasil <strong>POSITIF (+)</strong>.<br>
+                • Tanda <strong>BERBEDA</strong> (<code>+ × -</code> atau <code>- × +</code>) ➔ Hasil <strong>NEGATIF (-)</strong>.
+              </p>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal:</strong> Hitunglah: (a) <code>6 × (-3)</code> &nbsp;dan&nbsp; (b) <code>(-7) × (-4)</code></p>
+              <ol class="ex-steps">
+                <li><strong>Bagian (a) — Langkah 1:</strong> Kalikan nilai angkanya: <code>6 × 3 = 18</code>.</li>
+                <li><strong>Bagian (a) — Langkah 2:</strong> Bilangan pertama positif (<code>+6</code>) dan kedua negatif (<code>-3</code>). Karena bertanda <strong>berbeda</strong>, hasilnya negatif: <strong>-18</strong>.</li>
+                <li><strong>Bagian (b) — Langkah 1:</strong> Kalikan nilai angkanya: <code>7 × 4 = 28</code>.</li>
+                <li><strong>Bagian (b) — Langkah 2:</strong> Kedua bilangan bertanda negatif (tanda <strong>sama</strong>). Sesuai aturan, negatif × negatif menghasilkan positif: <strong>+28</strong> (atau <strong>28</strong>).</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Perkalian adalah penjumlahan berulang; jika kedua bilangan bertanda sama hasilnya positif (+), jika berbeda tanda hasilnya negatif (-).
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- KONTEN BAB F: PEMBAGIAN BILANGAN BULAT -->
+        <article class="ebook-chapter hidden" data-chapter="5">
+          <div class="ebook-chapter-header theme-indigo">
+            <span class="chapter-code">Subbab F</span>
+            <h4>Pembagian Bilangan Bulat</h4>
+            <p>Memahami pembagian sebagai kebalikan perkalian dan aturan tanda keempat kombinasinya.</p>
+          </div>
+
+          <div class="ebook-body">
+            <div class="ebook-concept-block">
+              <h5>1. Pengertian &amp; Hubungan Pembagian dengan Perkalian</h5>
+              <p>
+                <strong>Pembagian</strong> adalah operasi memecah atau membagi suatu bilangan menjadi beberapa kelompok sama besar, dan merupakan <strong>kebalikan (invers) dari perkalian</strong>.
+              </p>
+              <p style="margin-top: 8px;">
+                Perhatikan hubungannya: karena <code>3 × (-4) = -12</code>, maka <code>(-12) ÷ 3 = -4</code> dan <code>(-12) ÷ (-4) = 3</code>.
+                Oleh karena itu, <strong>aturan tanda pembagian sama persis dengan aturan tanda perkalian</strong>!
+              </p>
+            </div>
+
+            <div class="ebook-concept-block">
+              <h5>2. Tabel Aturan Tanda Pembagian (Keempat Kombinasi)</h5>
+              <div class="ebook-table-wrap">
+                <table class="ebook-table">
+                  <thead>
+                    <tr>
+                      <th>Kombinasi Tanda</th>
+                      <th>Hasil Tanda</th>
+                      <th>Contoh Soal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Positif (<code>+</code>) ÷ Positif (<code>+</code>)</td>
+                      <td><span class="tbl-pill pos">Positif (+)</span></td>
+                      <td><code>24 ÷ 6 = +4</code></td>
+                    </tr>
+                    <tr>
+                      <td>Positif (<code>+</code>) ÷ Negatif (<code>-</code>)</td>
+                      <td><span class="tbl-pill neg">Negatif (-)</span></td>
+                      <td><code>24 ÷ (-6) = -4</code></td>
+                    </tr>
+                    <tr>
+                      <td>Negatif (<code>-</code>) ÷ Positif (<code>+</code>)</td>
+                      <td><span class="tbl-pill neg">Negatif (-)</span></td>
+                      <td><code>(-24) ÷ 6 = -4</code></td>
+                    </tr>
+                    <tr>
+                      <td>Negatif (<code>-</code>) ÷ Negatif (<code>-</code>)</td>
+                      <td><span class="tbl-pill pos">Positif (+)</span></td>
+                      <td><code>(-24) ÷ (-6) = +4</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ebook-important-box">
+              <div class="imp-title">📌 Catatan Penting Pembagian dengan Nol</div>
+              <p>
+                • Bilangan <code>0</code> dibagi bilangan selain nol hasilnya selalu <code>0</code> (contoh: <code>0 ÷ (-5) = 0</code>).<br>
+                • Bilangan apa pun <strong>tidak boleh dibagi dengan 0</strong> (contoh: <code>12 ÷ 0</code> tidak terdefinisi).
+              </p>
+            </div>
+
+            <div class="ebook-example-box">
+              <div class="ex-title">📝 Contoh Soal &amp; Pembahasan</div>
+              <p class="ex-question"><strong>Soal:</strong> Hitunglah: (a) <code>(-30) ÷ 5</code> &nbsp;dan&nbsp; (b) <code>(-36) ÷ (-9)</code></p>
+              <ol class="ex-steps">
+                <li><strong>Bagian (a) — Langkah 1:</strong> Bagi nilai angkanya terlebih dahulu: <code>30 ÷ 5 = 6</code>.</li>
+                <li><strong>Bagian (a) — Langkah 2:</strong> Satu bilangan negatif dan satu positif (tanda <strong>berbeda</strong>), sehingga hasilnya negatif: <strong>-6</strong>. (Cek perkalian: <code>(-6) × 5 = -30</code>).</li>
+                <li><strong>Bagian (b) — Langkah 1:</strong> Bagi nilai angkanya: <code>36 ÷ 9 = 4</code>.</li>
+                <li><strong>Bagian (b) — Langkah 2:</strong> Keduanya bertanda negatif (tanda <strong>sama</strong>), sehingga hasilnya positif: <strong>+4</strong> (atau <strong>4</strong>). (Cek perkalian: <code>4 × (-9) = -36</code>).</li>
+              </ol>
+              <div class="ebook-summary-box">
+                <strong>Kesimpulan Singkat:</strong> Pembagian adalah kebalikan dari perkalian sehingga aturan tandanya sama: tanda sama menghasilkan positif (+), tanda berbeda menghasilkan negatif (-).
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Footer Navigasi Buku Digital & Tombol Lanjut ke Simulasi -->
+        <div class="ebook-footer-nav">
+          <div class="ebook-prev-next">
+            <button type="button" id="btn-ebook-prev" class="btn-secondary-lg" disabled>
+              ← Bab Sebelumnya
+            </button>
+            <button type="button" id="btn-ebook-next" class="btn-secondary-lg">
+              Bab Berikutnya →
+            </button>
+          </div>
+          <button type="button" id="btn-continue-to-simulasi" class="btn-primary-lg ebook-cta-simulasi">
+            Saya Sudah Memahami, Lanjut ke Simulasi →
+          </button>
         </div>
       </div>
 
-      <!-- Garis Bilangan Interaktif Draggable -->
-      <div class="interactive-section-card">
-        <h3>Garis Bilangan Interaktif (Dapat Digeser Bebas)</h3>
-        <p class="section-sub">
-          Klik/sentuh dan geser pin biru di bawah ini ke kanan atau ke kiri. Nilai dan keterangan arah akan langsung diperbarui secara otomatis.
-        </p>
-
-        <div class="drag-instruction-chip">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l3 3 3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
-          <span>Fitur: Geser pin penunjuk langsung dengan mouse atau sentuhan jari Anda</span>
+      <!-- ================================================================
+           TAHAP 2: SIMULASI & ILUSTRASI INTERAKTIF (FITUR LAMA DIPERTAHANKAN)
+           ================================================================ -->
+      <div id="materi-simulasi-section" class="materi-simulasi-anchor">
+        <div class="materi-stage-divider">
+          <span class="ebook-badge badge-stage-2">Tahap 2 • Simulasi &amp; Ilustrasi Interaktif</span>
+          <h3>Eksplorasi Garis Bilangan &amp; Konteks Nyata</h3>
+          <p>Sekarang praktikkan materi yang baru saja kamu pelajari dengan menggeser pin garis bilangan dan menjalankan simulasi langkah di bawah ini.</p>
         </div>
 
-        <div class="numberline-visual-box">
-          <div id="interactive-numberline-canvas"></div>
+        <div class="materi-grid-two">
+          <div class="info-card-box pos-tint">
+            <h3>A. Bilangan Bulat Positif</h3>
+            <p>
+              Bilangan yang nilainya <strong>lebih besar dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kanan angka 0</strong>.
+            </p>
+            <div class="example-tag-list">
+              <span class="example-tag pos-tag">+1</span>
+              <span class="example-tag pos-tag">+2</span>
+              <span class="example-tag pos-tag">+5</span>
+              <span class="example-tag pos-tag">+10</span>
+            </div>
+          </div>
+
+          <div class="info-card-box neg-tint">
+            <h3>B. Bilangan Bulat Negatif</h3>
+            <p>
+              Bilangan yang nilainya <strong>lebih kecil dari nol</strong>. Pada garis bilangan, posisinya selalu berada di <strong>sebelah kiri angka 0</strong>. Ditandai dengan tanda minus (-).
+            </p>
+            <div class="example-tag-list">
+              <span class="example-tag neg-tag">-1</span>
+              <span class="example-tag neg-tag">-2</span>
+              <span class="example-tag neg-tag">-5</span>
+              <span class="example-tag neg-tag">-10</span>
+            </div>
+          </div>
         </div>
 
-        <div class="jump-controls-panel">
-          <div class="jump-input-group">
-            <label for="jump-start-val">Titik Awal:</label>
-            <select id="jump-start-val">
-              <option value="-5">-5</option>
-              <option value="-3">-3</option>
-              <option value="0" selected>0 (Pusat)</option>
-              <option value="2">+2</option>
-              <option value="4">+4</option>
+        <!-- Garis Bilangan Interaktif Draggable -->
+        <div class="interactive-section-card" id="materi-interactive-numberline-card">
+          <h3>Garis Bilangan Interaktif (Dapat Digeser Bebas)</h3>
+          <p class="section-sub">
+            Klik/sentuh dan geser pin biru di bawah ini ke kanan atau ke kiri. Nilai dan keterangan arah akan langsung diperbarui secara otomatis.
+          </p>
+
+          <div class="drag-instruction-chip">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l3 3 3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+            <span>Fitur: Geser pin penunjuk langsung dengan mouse atau sentuhan jari Anda</span>
+          </div>
+
+          <div class="numberline-visual-box">
+            <div id="interactive-numberline-canvas"></div>
+          </div>
+
+          <div class="jump-controls-panel">
+            <div class="jump-input-group">
+              <label for="jump-start-val">Titik Awal:</label>
+              <select id="jump-start-val">
+                <option value="-5">-5</option>
+                <option value="-3">-3</option>
+                <option value="0" selected>0 (Pusat)</option>
+                <option value="2">+2</option>
+                <option value="4">+4</option>
+              </select>
+            </div>
+
+            <div class="jump-input-group">
+              <label for="jump-op-val">Operasi / Arah:</label>
+              <select id="jump-op-val">
+                <option value="+" selected>+ (Tambah / Lompat Kanan)</option>
+                <option value="-">- (Kurang / Lompat Kiri)</option>
+              </select>
+            </div>
+
+            <div class="jump-input-group">
+              <label for="jump-steps-val">Banyak Langkah:</label>
+              <select id="jump-steps-val">
+                <option value="2">2 Langkah</option>
+                <option value="3">3 Langkah</option>
+                <option value="5" selected>5 Langkah</option>
+                <option value="7">7 Langkah</option>
+              </select>
+            </div>
+
+            <button id="btn-run-jump-demo" class="btn-primary-lg" style="padding: 8px 16px; font-size: 13.5px;">
+              Simulasikan Langkah
+            </button>
+          </div>
+
+          <div id="jump-result-text" class="jump-result-box">
+            Geser pin di atas atau pilih parameter simulasi untuk mengamati pergerakan bilangan bulat.
+          </div>
+        </div>
+
+        <!-- Konteks Kehidupan Sehari-hari -->
+        <div class="interactive-section-card">
+          <h3>Penerapan Bilangan Bulat di Kehidupan Nyata</h3>
+          <p class="section-sub">Eksplorasi contoh konkret bilangan positif dan negatif melalui kontrol interaktif:</p>
+
+          <div class="realworld-context-grid">
+            <!-- Termometer Suhu -->
+            <div class="context-card">
+              <h4>Termometer Suhu (°C)</h4>
+              <div class="thermo-visual-wrap">
+                <div class="thermo-tube">
+                  <div id="thermo-mercury-fill" class="thermo-mercury"></div>
+                </div>
+                <div id="temp-value-display" class="thermo-val-label">+15°C</div>
+              </div>
+              <input type="range" id="temp-slider" class="range-slider-soft" min="-15" max="35" value="15">
+              <div id="temp-concept-note" class="concept-note-box">
+                Geser slider untuk melihat suhu di atas atau di bawah titik beku 0°C.
+              </div>
+            </div>
+
+            <!-- Ketinggian Laut -->
+            <div class="context-card">
+              <h4>Ketinggian vs Kedalaman (m)</h4>
+              <div style="text-align: center; padding: 16px 0;">
+                <div id="alt-value-display" class="thermo-val-label">+150 m</div>
+              </div>
+              <input type="range" id="alt-slider" class="range-slider-soft" min="-250" max="400" value="150" step="10">
+              <div id="alt-concept-note" class="concept-note-box">
+                Di atas permukaan laut (+) vs Di bawah kedalaman laut (-).
+              </div>
+            </div>
+
+            <!-- Finansial -->
+            <div class="context-card">
+              <h4>Keuangan Untung vs Rugi</h4>
+              <div class="fin-input-row">
+                <label>Pendapatan (Uang Masuk):</label>
+                <input type="number" id="fin-income" value="50000" step="5000">
+              </div>
+              <div class="fin-input-row">
+                <label>Pengeluaran (Biaya Modal):</label>
+                <input type="number" id="fin-expense" value="35000" step="5000">
+              </div>
+              <div id="fin-result-display" class="fin-badge profit">+Rp 15.000 (UNTUNG)</div>
+              <div id="fin-concept-note" class="concept-note-box">
+                Untung bernilai positif (+), rugi bernilai negatif (-).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 2B: SIMULASI VISUALISASI LANGKAH DEMI LANGKAH
+         ==================================================================== -->
+    <section id="view-simulasi" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Simulasi Operasi Bilangan Bulat Langkah demi Langkah</h2>
+        <p>Masukkan operasi penjumlahan, pengurangan, perkalian, atau pembagian untuk melihat proses penyelesaiannya secara visual pada garis bilangan.</p>
+      </div>
+
+      <!-- Petunjuk Penggunaan Daring -->
+      <details class="usage-guide-box" open>
+        <summary>📘 Petunjuk Penggunaan Simulasi (Untuk Siswa &amp; Berbagi Layar Google Meet)</summary>
+        <ol class="usage-guide-list">
+          <li>Pilih atau ketik <strong>Bilangan 1</strong>, <strong>Operasi (+, -, ×, ÷)</strong>, dan <strong>Bilangan 2</strong> (boleh positif maupun negatif), atau klik salah satu tombol <strong>Contoh Cepat</strong>.</li>
+          <li>Tekan <strong>Mulai Simulasi</strong> untuk memutar animasi secara otomatis, atau gunakan tombol <strong>Langkah Berikutnya</strong> / <strong>Langkah Sebelumnya</strong> untuk membahas tahap demi tahap bersama kelas.</li>
+          <li>Perhatikan arah pergerakan panah pada garis bilangan: ke <strong>kanan</strong> berarti bertambah positif, ke <strong>kiri</strong> berarti bergerak ke arah negatif.</li>
+        </ol>
+      </details>
+
+      <!-- Panel Input Operasi -->
+      <div class="interactive-section-card sim-input-card">
+        <div class="sim-inputs-grid">
+          <div class="sim-field-box">
+            <label for="sim-input-a">Bilangan Pertama</label>
+            <div class="sim-stepper-row">
+              <button type="button" class="sim-nudge-btn" data-target="sim-input-a" data-delta="-1" aria-label="Kurangi 1">-</button>
+              <input type="number" id="sim-input-a" value="3" min="-25" max="25">
+              <button type="button" class="sim-nudge-btn" data-target="sim-input-a" data-delta="1" aria-label="Tambah 1">+</button>
+            </div>
+          </div>
+
+          <div class="sim-field-box">
+            <label for="sim-input-op">Operasi Hitung</label>
+            <select id="sim-input-op" class="sim-op-select">
+              <option value="+" selected>+ (Tambah)</option>
+              <option value="-">- (Kurang)</option>
+              <option value="×">× (Kali)</option>
+              <option value="÷">÷ (Bagi)</option>
             </select>
           </div>
 
-          <div class="jump-input-group">
-            <label for="jump-op-val">Operasi / Arah:</label>
-            <select id="jump-op-val">
-              <option value="+" selected>+ (Tambah / Lompat Kanan)</option>
-              <option value="-">- (Kurang / Lompat Kiri)</option>
-            </select>
+          <div class="sim-field-box">
+            <label for="sim-input-b">Bilangan Kedua</label>
+            <div class="sim-stepper-row">
+              <button type="button" class="sim-nudge-btn" data-target="sim-input-b" data-delta="-1" aria-label="Kurangi 1">-</button>
+              <input type="number" id="sim-input-b" value="-5" min="-25" max="25">
+              <button type="button" class="sim-nudge-btn" data-target="sim-input-b" data-delta="1" aria-label="Tambah 1">+</button>
+            </div>
           </div>
 
-          <div class="jump-input-group">
-            <label for="jump-steps-val">Banyak Langkah:</label>
-            <select id="jump-steps-val">
-              <option value="2">2 Langkah</option>
-              <option value="3">3 Langkah</option>
-              <option value="5" selected>5 Langkah</option>
-              <option value="7">7 Langkah</option>
-            </select>
+          <div class="sim-field-box sim-expr-box">
+            <label for="sim-expr-input">Atau Ketik Operasi Langsung</label>
+            <div class="sim-expr-row">
+              <input type="text" id="sim-expr-input" value="3 + (-5)" placeholder="Contoh: 3 + (-5) atau 5 - (-3)">
+              <button type="button" id="btn-sim-parse-expr" class="btn-secondary-lg">Terapkan</button>
+            </div>
+            <div id="sim-expr-error" class="sim-expr-error hidden"></div>
           </div>
+        </div>
 
-          <button id="btn-run-jump-demo" class="btn-primary-lg" style="padding: 8px 16px; font-size: 13.5px;">
-            Simulasikan Langkah
+        <div class="sim-presets-row">
+          <span class="sim-preset-label">Contoh Cepat:</span>
+          <button type="button" class="sim-preset-btn" data-a="3" data-op="+" data-b="-5">3 + (-5)</button>
+          <button type="button" class="sim-preset-btn" data-a="-8" data-op="+" data-b="3">-8 + 3</button>
+          <button type="button" class="sim-preset-btn" data-a="5" data-op="-" data-b="-3">5 - (-3)</button>
+          <button type="button" class="sim-preset-btn" data-a="-6" data-op="-" data-b="-4">-6 - (-4)</button>
+          <button type="button" class="sim-preset-btn" data-a="-3" data-op="×" data-b="4">-3 × 4</button>
+          <button type="button" class="sim-preset-btn" data-a="-4" data-op="×" data-b="-2">-4 × (-2)</button>
+          <button type="button" class="sim-preset-btn" data-a="-12" data-op="÷" data-b="3">-12 ÷ 3</button>
+        </div>
+      </div>
+
+      <!-- Panggung Visualisasi & Garis Bilangan -->
+      <div class="interactive-section-card sim-stage-card">
+        <div class="sim-stage-top">
+          <div id="sim-equation-preview" class="sim-equation-preview">3 + (-5) = ?</div>
+          <span id="sim-step-badge" class="sim-step-badge">Siap Simulasi (0 / 5)</span>
+        </div>
+
+        <div class="numberline-visual-box sim-nl-box">
+          <div id="sim-numberline-canvas"></div>
+        </div>
+
+        <!-- Tombol Kontrol Simulasi -->
+        <div class="sim-controls-bar">
+          <button type="button" id="btn-sim-start" class="btn-primary-lg">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Mulai Simulasi</span>
+          </button>
+          <button type="button" id="btn-sim-prev" class="btn-secondary-lg" disabled>
+            <span>◀ Langkah Sebelumnya</span>
+          </button>
+          <button type="button" id="btn-sim-next" class="btn-secondary-lg">
+            <span>Langkah Berikutnya ▶</span>
+          </button>
+          <button type="button" id="btn-sim-reset" class="btn-secondary-lg">
+            <span>↺ Ulangi Simulasi</span>
           </button>
         </div>
 
-        <div id="jump-result-text" class="jump-result-box">
-          Geser pin di atas atau pilih parameter simulasi untuk mengamati pergerakan bilangan bulat.
+        <!-- Penjelasan Langkah Aktif & Daftar Semua Langkah -->
+        <div class="sim-explanation-grid">
+          <div id="sim-active-step-card" class="sim-active-step-card"></div>
+          <div class="sim-steps-timeline-wrap">
+            <h4 class="sim-timeline-heading">Tahapan Penyelesaian (Klik langkah mana saja untuk melompat):</h4>
+            <div id="sim-steps-list" class="sim-steps-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 2C: PUSAT ATURAN TANDA ("RAHASIA ATURAN TANDA")
+         ==================================================================== -->
+    <section id="view-aturan-tanda" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Rahasia Aturan Tanda Bilangan Bulat</h2>
+        <p>Pahami logika di balik tanda positif (+) dan negatif (-) pada keempat operasi hitung agar tidak pernah tertukar lagi.</p>
+      </div>
+
+      <details class="usage-guide-box">
+        <summary>📘 Petunjuk Penggunaan Halaman Rahasia Aturan Tanda</summary>
+        <ol class="usage-guide-list">
+          <li>Gunakan tab filter di bawah untuk fokus pada satu operasi (misalnya saat guru menjelaskan di Google Meet).</li>
+          <li>Coba <strong>Laboratorium Uji Tanda</strong> untuk melihat hasil kombinasi tanda dua bilangan secara langsung.</li>
+          <li>Klik tombol <strong>Simulasikan ➔</strong> pada kartu aturan mana saja untuk melihat animasinya di garis bilangan!</li>
+        </ol>
+      </details>
+
+      <!-- Laboratorium Interaktif Uji Tanda -->
+      <div class="interactive-section-card sign-lab-card">
+        <div class="sign-lab-header">
+          <div>
+            <h3>Laboratorium Uji Tanda Interaktif</h3>
+            <p class="section-sub">Pilih tanda bilangan pertama, jenis operasi, dan tanda bilangan kedua untuk melihat rahasia hasilnya:</p>
+          </div>
+        </div>
+        <div class="sign-lab-controls">
+          <select id="lab-sign-1" class="lab-select" aria-label="Tanda Bilangan Pertama">
+            <option value="+">Bilangan Positif (+)</option>
+            <option value="-">Bilangan Negatif (-)</option>
+          </select>
+          <select id="lab-sign-op" class="lab-select lab-op" aria-label="Operasi">
+            <option value="+">+ (Tambah)</option>
+            <option value="-">- (Kurang)</option>
+            <option value="×">× (Kali)</option>
+            <option value="÷">÷ (Bagi)</option>
+          </select>
+          <select id="lab-sign-2" class="lab-select" aria-label="Tanda Bilangan Kedua">
+            <option value="-">Bilangan Negatif (-)</option>
+            <option value="+">Bilangan Positif (+)</option>
+          </select>
+        </div>
+        <div id="lab-sign-output" class="sign-lab-output"></div>
+      </div>
+
+      <!-- Filter Tab Kategori Operasi -->
+      <div class="signrule-tabs-bar">
+        <button type="button" class="signrule-tab-btn active" data-cat="all">Semua Operasi (A–D)</button>
+        <button type="button" class="signrule-tab-btn" data-cat="add">A. Penjumlahan</button>
+        <button type="button" class="signrule-tab-btn" data-cat="sub">B. Pengurangan</button>
+        <button type="button" class="signrule-tab-btn" data-cat="mul">C. Perkalian</button>
+        <button type="button" class="signrule-tab-btn" data-cat="div">D. Pembagian</button>
+      </div>
+
+      <!-- Konten Aturan Tanda (Diisi oleh signrules.js) -->
+      <div id="signrules-cards-container"></div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 2D: LATIHAN INTERAKTIF INDIVIDU & DETEKSI MISKONSEPSI
+         ==================================================================== -->
+    <section id="view-latihan" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Latihan Interaktif Individu</h2>
+        <p>Uji pemahamanmu secara mandiri dengan soal acak (Pilihan Ganda &amp; Isian) lengkap dengan analisis kesalahan konsep dan pembahasan.</p>
+      </div>
+
+      <details class="usage-guide-box">
+        <summary>📘 Petunjuk Penggunaan Latihan Mandiri</summary>
+        <ol class="usage-guide-list">
+          <li>Pilih tingkat kesulitan (<strong>Semua Tingkat</strong>, <strong>Mudah</strong>, <strong>Sedang</strong>, atau <strong>Sulit</strong>) dan jumlah soal yang diinginkan.</li>
+          <li>Jawablah soal tanpa kalkulator. Jika jawaban keliru, sistem akan mendeteksi kesalahan konsep yang mungkin terjadi dan memberikan penjelasan edukatif.</li>
+          <li>Setelah selesai, kamu dapat melihat skor akhir, membaca ulang seluruh pembahasan, dan mengulang latihan dengan soal acak baru.</li>
+        </ol>
+      </details>
+
+      <!-- Panel 1: Pengaturan Latihan -->
+      <div id="practice-setup-panel" class="interactive-section-card practice-setup-card">
+        <div class="practice-setup-grid">
+          <div class="practice-opt-group">
+            <h4>1. Pilih Tingkat Kesulitan</h4>
+            <div class="practice-btn-group">
+              <button type="button" class="practice-diff-btn active" data-diff="all">Semua Tingkat</button>
+              <button type="button" class="practice-diff-btn" data-diff="mudah">Mudah</button>
+              <button type="button" class="practice-diff-btn" data-diff="sedang">Sedang</button>
+              <button type="button" class="practice-diff-btn" data-diff="sulit">Sulit</button>
+            </div>
+          </div>
+
+          <div class="practice-opt-group">
+            <h4>2. Pilih Jumlah Soal (Diacak dari 32+ Variasi)</h4>
+            <div class="practice-btn-group">
+              <button type="button" class="practice-count-btn active" data-count="10">10 Soal</button>
+              <button type="button" class="practice-count-btn" data-count="15">15 Soal</button>
+              <button type="button" class="practice-count-btn" data-count="20">20 Soal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice-start-footer">
+          <div class="practice-info-note">
+            Mencakup operasi <strong>Penjumlahan (+)</strong>, <strong>Pengurangan (-)</strong>, <strong>Perkalian (×)</strong>, dan <strong>Pembagian (÷)</strong> dalam bentuk Pilihan Ganda &amp; Isian Jawaban.
+          </div>
+          <button type="button" id="btn-start-practice" class="btn-primary-lg">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Mulai Latihan Sekarang</span>
+          </button>
         </div>
       </div>
 
-      <!-- Konteks Kehidupan Sehari-hari -->
-      <div class="interactive-section-card">
-        <h3>Penerapan Bilangan Bulat di Kehidupan Nyata</h3>
-        <p class="section-sub">Eksplorasi contoh konkret bilangan positif dan negatif melalui kontrol interaktif:</p>
-
-        <div class="realworld-context-grid">
-          <!-- Termometer Suhu -->
-          <div class="context-card">
-            <h4>Termometer Suhu (°C)</h4>
-            <div class="thermo-visual-wrap">
-              <div class="thermo-tube">
-                <div id="thermo-mercury-fill" class="thermo-mercury"></div>
-              </div>
-              <div id="temp-value-display" class="thermo-val-label">+15°C</div>
-            </div>
-            <input type="range" id="temp-slider" class="range-slider-soft" min="-15" max="35" value="15">
-            <div id="temp-concept-note" class="concept-note-box">
-              Geser slider untuk melihat suhu di atas atau di bawah titik beku 0°C.
-            </div>
+      <!-- Panel 2: Sesi Kuis Aktif -->
+      <div id="practice-quiz-panel" class="interactive-section-card practice-quiz-card hidden">
+        <div class="practice-quiz-topbar">
+          <span id="practice-progress-text" class="practice-progress-text">Soal 1 dari 10</span>
+          <div class="practice-badges-right">
+            <span id="practice-diff-badge" class="practice-level-pill">Tingkat: Mudah</span>
+            <span id="practice-type-badge" class="practice-type-pill">Pilihan Ganda</span>
+            <button type="button" id="btn-practice-quit" class="btn-practice-quit">Ganti Pengaturan</button>
           </div>
+        </div>
 
-          <!-- Ketinggian Laut -->
-          <div class="context-card">
-            <h4>Ketinggian vs Kedalaman (m)</h4>
-            <div style="text-align: center; padding: 16px 0;">
-              <div id="alt-value-display" class="thermo-val-label">+150 m</div>
-            </div>
-            <input type="range" id="alt-slider" class="range-slider-soft" min="-250" max="400" value="150" step="10">
-            <div id="alt-concept-note" class="concept-note-box">
-              Di atas permukaan laut (+) vs Di bawah kedalaman laut (-).
-            </div>
+        <div class="practice-progress-track">
+          <div id="practice-progress-fill" class="practice-progress-fill" style="width: 10%;"></div>
+        </div>
+
+        <div id="practice-question-expr" class="practice-question-expr"></div>
+        <div id="practice-answer-area" class="practice-answer-area"></div>
+        <div id="practice-feedback-box" class="practice-feedback-box hidden"></div>
+
+        <div class="practice-next-row">
+          <button type="button" id="btn-practice-next" class="btn-primary-lg hidden">Soal Berikutnya ➔</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Hasil & Pembahasan Lengkap -->
+      <div id="practice-result-panel" class="interactive-section-card practice-result-card hidden">
+        <div class="practice-score-hero">
+          <div class="practice-score-circle">
+            <span id="practice-final-score">0</span>
+            <small>Skor</small>
           </div>
-
-          <!-- Finansial -->
-          <div class="context-card">
-            <h4>Keuangan Untung vs Rugi</h4>
-            <div class="fin-input-row">
-              <label>Pendapatan (Uang Masuk):</label>
-              <input type="number" id="fin-income" value="50000" step="5000">
-            </div>
-            <div class="fin-input-row">
-              <label>Pengeluaran (Biaya Modal):</label>
-              <input type="number" id="fin-expense" value="35000" step="5000">
-            </div>
-            <div id="fin-result-display" class="fin-badge profit">+Rp 15.000 (UNTUNG)</div>
-            <div id="fin-concept-note" class="concept-note-box">
-              Untung bernilai positif (+), rugi bernilai negatif (-).
+          <div class="practice-score-info">
+            <h3 id="practice-result-title">Hasil Latihanmu</h3>
+            <div id="practice-result-stats" class="practice-result-stats"></div>
+            <div class="practice-result-actions">
+              <button type="button" id="btn-practice-retry" class="btn-primary-lg">↺ Ulangi Latihan (Soal Acak Baru)</button>
+              <button type="button" id="btn-practice-retry-wrong" class="btn-secondary-lg hidden">Latih Soal yang Salah</button>
             </div>
           </div>
         </div>
+
+        <div class="practice-review-section">
+          <h4>Rekapitulasi &amp; Pembahasan Setiap Soal</h4>
+          <div id="practice-review-list" class="practice-review-list"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         VIEW 2E: RANGKUMAN VISUAL (INFOGRAFIS BILANGAN BULAT)
+         ==================================================================== -->
+    <section id="view-rangkuman" class="view-section hidden">
+      <div class="materi-header-box">
+        <h2>Rangkuman Visual: Operasi Bilangan Bulat</h2>
+        <p>Infografis ringkas dan terstruktur untuk memahami konsep bilangan bulat serta aturan empat operasi hitungnya.</p>
+      </div>
+
+      <details class="usage-guide-box">
+        <summary>📘 Petunjuk Penggunaan Rangkuman Visual</summary>
+        <ol class="usage-guide-list">
+          <li>Gunakan halaman ini sebagai catatan visual sebelum mengerjakan latihan atau selama diskusi kelas daring.</li>
+          <li>Aktifkan <strong>Mode Presentasi</strong> di pojok kanan atas untuk memperbesar ukuran teks dan infografis saat berbagi layar di Google Meet.</li>
+        </ol>
+      </details>
+
+      <!-- Blok 1: Pengertian & Klasifikasi Bilangan Bulat -->
+      <div class="infographic-grid-two">
+        <div class="infographic-card info-accent-blue">
+          <div class="info-badge-num">1</div>
+          <h3>Pengertian Bilangan Bulat</h3>
+          <p class="info-lead">
+            <strong>Bilangan bulat</strong> adalah himpunan bilangan yang terdiri dari <strong>bilangan bulat negatif</strong>, <strong>nol (0)</strong>, dan <strong>bilangan bulat positif</strong> — tanpa bagian pecahan atau desimal.
+          </p>
+          <div class="info-set-visual">
+            <span class="set-dots">...</span>
+            <span class="set-chip neg">-3</span>
+            <span class="set-chip neg">-2</span>
+            <span class="set-chip neg">-1</span>
+            <span class="set-chip zero">0</span>
+            <span class="set-chip pos">+1</span>
+            <span class="set-chip pos">+2</span>
+            <span class="set-chip pos">+3</span>
+            <span class="set-dots">...</span>
+          </div>
+          <div class="info-note-strip">Bukan bilangan bulat: <code>1/2</code>, <code>0,5</code>, <code>-2,75</code>.</div>
+        </div>
+
+        <div class="infographic-card info-accent-green">
+          <div class="info-badge-num">2</div>
+          <h3>Perbedaan Positif, Negatif, dan Nol</h3>
+          <div class="info-compare-stack">
+            <div class="compare-row pos">
+              <div class="cmp-tag">+ Positif</div>
+              <div class="cmp-text">Lebih besar dari 0 (<code>&gt; 0</code>). Berada di <strong>kanan</strong> 0. Contoh: suhu hangat <code>+28°C</code>, untung <code>+Rp10.000</code>.</div>
+            </div>
+            <div class="compare-row zero">
+              <div class="cmp-tag">0 Nol</div>
+              <div class="cmp-text">Bilangan <strong>netral</strong> (bukan positif dan bukan negatif). Titik acuan, seperti titik beku air <code>0°C</code> atau permukaan laut <code>0 m</code>.</div>
+            </div>
+            <div class="compare-row neg">
+              <div class="cmp-tag">- Negatif</div>
+              <div class="cmp-text">Lebih kecil dari 0 (<code>&lt; 0</code>). Berada di <strong>kiri</strong> 0. Contoh: kedalaman laut <code>-50 m</code>, suhu beku <code>-4°C</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blok 2: Cara Membaca Garis Bilangan -->
+      <div class="infographic-card info-accent-indigo" style="margin-bottom: 22px;">
+        <div class="info-badge-num">3</div>
+        <h3>Cara Membaca Garis Bilangan</h3>
+        <p class="info-lead">Semakin ke <strong>kanan</strong>, nilai bilangan semakin <strong>besar</strong>. Semakin ke <strong>kiri</strong>, nilai bilangan semakin <strong>kecil</strong>.</p>
+        <div class="info-nl-diagram">
+          <svg viewBox="0 0 700 130" class="info-nl-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="infArrowL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L6,6 L0,3 z" fill="#C62828"/></marker>
+              <marker id="infArrowR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2E7D32"/></marker>
+            </defs>
+            <line x1="40" y1="68" x2="660" y2="68" stroke="#64748B" stroke-width="3"/>
+            <line x1="330" y1="26" x2="70" y2="26" stroke="#C62828" stroke-width="2.5" marker-end="url(#infArrowL)"/>
+            <text x="200" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#C62828">◀ Makin ke KIRI, Nilai Makin KECIL</text>
+            <line x1="370" y1="26" x2="630" y2="26" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#infArrowR)"/>
+            <text x="500" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#2E7D32">Makin ke KANAN, Nilai Makin BESAR ▶</text>
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+              <circle cx="80" cy="68" r="4" fill="#C62828"/><text x="80" y="92" fill="#C62828">-5</text>
+              <circle cx="134" cy="68" r="4" fill="#C62828"/><text x="134" y="92" fill="#C62828">-4</text>
+              <circle cx="188" cy="68" r="4" fill="#C62828"/><text x="188" y="92" fill="#C62828">-3</text>
+              <circle cx="242" cy="68" r="4" fill="#C62828"/><text x="242" y="92" fill="#C62828">-2</text>
+              <circle cx="296" cy="68" r="4" fill="#C62828"/><text x="296" y="92" fill="#C62828">-1</text>
+              <circle cx="350" cy="68" r="6" fill="#0F172A"/><text x="350" y="94" fill="#0F172A" font-size="14" font-weight="800">0</text>
+              <circle cx="404" cy="68" r="4" fill="#2E7D32"/><text x="404" y="92" fill="#2E7D32">+1</text>
+              <circle cx="458" cy="68" r="4" fill="#2E7D32"/><text x="458" y="92" fill="#2E7D32">+2</text>
+              <circle cx="512" cy="68" r="4" fill="#2E7D32"/><text x="512" y="92" fill="#2E7D32">+3</text>
+              <circle cx="566" cy="68" r="4" fill="#2E7D32"/><text x="566" y="92" fill="#2E7D32">+4</text>
+              <circle cx="620" cy="68" r="4" fill="#2E7D32"/><text x="620" y="92" fill="#2E7D32">+5</text>
+            </g>
+            <text x="350" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Contoh Perbandingan: -5 lebih kecil dari -2 (-5 &lt; -2), karena -5 berada di sebelah kiri -2.</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Blok 3: 4 Aturan Operasi Hitung -->
+      <div class="infographic-grid-two">
+        <div class="infographic-card info-accent-green">
+          <div class="info-badge-num">4</div>
+          <h3>Aturan Penjumlahan (+)</h3>
+          <ul class="info-rules-list">
+            <li><span class="rule-pill pos">(+) + (+) = (+)</span> Jumlahkan seperti biasa. Contoh: <code>4 + 5 = 9</code>.</li>
+            <li><span class="rule-pill neg">(-) + (-) = (-)</span> Jumlahkan angkanya, tanda tetap negatif. Contoh: <code>(-4) + (-5) = -9</code>.</li>
+            <li><span class="rule-pill mix">(+) + (-) ➔ Selisih</span> Kurangkan nilai mutlaknya, ikuti tanda angka terbesar. Contoh: <code>(-8) + 3 = -5</code>.</li>
+          </ul>
+        </div>
+
+        <div class="infographic-card info-accent-blue">
+          <div class="info-badge-num">5</div>
+          <h3>Aturan Pengurangan (-)</h3>
+          <ul class="info-rules-list">
+            <li><span class="rule-pill mix">a - b = a + (-b)</span> Mengurangi bilangan sama dengan menjumlahkan lawannya.</li>
+            <li><span class="rule-pill pos">a - (-b) = a + b</span> <strong>Kunci Penting:</strong> Mengurangi negatif sama dengan menambah positif! Contoh: <code>5 - (-3) = 5 + 3 = 8</code>.</li>
+            <li><span class="rule-pill neg">(-a) - b = -(a + b)</span> Bergerak ke kiri lagi. Contoh: <code>(-6) - 2 = -8</code>.</li>
+          </ul>
+        </div>
+
+        <div class="infographic-card info-accent-purple">
+          <div class="info-badge-num">6</div>
+          <h3>Aturan Perkalian (×)</h3>
+          <div class="sign-matrix-grid">
+            <div class="sm-cell pos">(+) × (+) = <strong>(+)</strong><small>3 × 4 = 12</small></div>
+            <div class="sm-cell neg">(+) × (-) = <strong>(-)</strong><small>3 × (-4) = -12</small></div>
+            <div class="sm-cell neg">(-) × (+) = <strong>(-)</strong><small>(-3) × 4 = -12</small></div>
+            <div class="sm-cell pos">(-) × (-) = <strong>(+)</strong><small>(-3) × (-4) = 12</small></div>
+          </div>
+          <div class="info-note-strip"><strong>Tanda SAMA ➔ Positif (+)</strong> | <strong>Tanda BERBEDA ➔ Negatif (-)</strong></div>
+        </div>
+
+        <div class="infographic-card info-accent-coral">
+          <div class="info-badge-num">7</div>
+          <h3>Aturan Pembagian (÷)</h3>
+          <div class="sign-matrix-grid">
+            <div class="sm-cell pos">(+) ÷ (+) = <strong>(+)</strong><small>12 ÷ 3 = 4</small></div>
+            <div class="sm-cell neg">(+) ÷ (-) = <strong>(-)</strong><small>12 ÷ (-3) = -4</small></div>
+            <div class="sm-cell neg">(-) ÷ (+) = <strong>(-)</strong><small>(-12) ÷ 3 = -4</small></div>
+            <div class="sm-cell pos">(-) ÷ (-) = <strong>(+)</strong><small>(-12) ÷ (-3) = 4</small></div>
+          </div>
+          <div class="info-note-strip">Sama seperti perkalian! (Catatan: pembagian dengan 0 tidak terdefinisi).</div>
+        </div>
+      </div>
+
+      <div class="rangkuman-cta-bar">
+        <button type="button" class="btn-secondary-lg" data-target-view="simulasi">Coba di Simulasi Langkah ➔</button>
+        <button type="button" class="btn-primary-lg" data-target-view="latihan">Uji Pemahaman di Latihan Soal ➔</button>
       </div>
     </section>
 
@@ -903,8 +2002,12 @@
   <!-- Script Modular -->
   <script src="js/audio.js"></script>
   <script src="js/solution.js"></script>
+  <script src="js/misconception.js"></script>
   <script src="js/cards.js"></script>
   <script src="js/materials.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/signrules.js"></script>
+  <script src="js/practice.js"></script>
   <script src="js/teacher.js"></script>
   <script src="js/game.js"></script>
   <script src="js/app.js"></script>

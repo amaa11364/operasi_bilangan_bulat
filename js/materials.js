@@ -7,10 +7,176 @@ class MaterialsManager {
   static init() {
     this.currentPosition = 0;
     this.isDragging = false;
+    this.initMateriBook();
     this.initNumberLineExplorer();
     this.initThermometerDemo();
     this.initAltitudeDemo();
     this.initFinanceDemo();
+  }
+
+  /**
+   * Buku Digital Interaktif: Materi Dasar Bilangan Bulat (Bab A - F)
+   */
+  static initMateriBook() {
+    const chapters = document.querySelectorAll('.ebook-chapter');
+    const tabs = document.querySelectorAll('.ebook-tab-btn');
+    const btnPrev = document.getElementById('btn-ebook-prev');
+    const btnNext = document.getElementById('btn-ebook-next');
+    const btnToggleAll = document.getElementById('btn-ebook-toggle-all');
+    const progressLabel = document.getElementById('ebook-progress-label');
+    const btnContinueSim = document.getElementById('btn-continue-to-simulasi');
+    const flowDasar = document.getElementById('flow-pill-dasar');
+    const flowSim = document.getElementById('flow-pill-simulasi');
+
+    if (!chapters.length) return;
+
+    this.activeChapter = 0;
+    this.showAllChapters = false;
+
+    const renderBookState = () => {
+      chapters.forEach((ch, idx) => {
+        if (this.showAllChapters || idx === this.activeChapter) {
+          ch.classList.remove('hidden');
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+
+      tabs.forEach((tab, idx) => {
+        tab.classList.toggle('active', !this.showAllChapters && idx === this.activeChapter);
+      });
+
+      if (progressLabel) {
+        progressLabel.textContent = this.showAllChapters
+          ? 'Semua Bab (A–F)'
+          : `Bab ${this.activeChapter + 1} dari ${chapters.length}`;
+      }
+
+      if (btnPrev) btnPrev.disabled = this.showAllChapters || this.activeChapter <= 0;
+      if (btnNext) btnNext.disabled = this.showAllChapters || this.activeChapter >= chapters.length - 1;
+
+      if (btnToggleAll) {
+        btnToggleAll.textContent = this.showAllChapters ? 'Mode Per Bab' : 'Tampilkan Semua Bab';
+      }
+
+      if (btnContinueSim) {
+        btnContinueSim.classList.toggle('is-emphasized', this.activeChapter === chapters.length - 1 || this.showAllChapters);
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        this.showAllChapters = false;
+        this.activeChapter = parseInt(tab.getAttribute('data-chapter'), 10) || 0;
+        renderBookState();
+        if (window.soundManager) window.soundManager.playClick();
+      });
+    });
+
+    if (btnPrev) {
+      btnPrev.addEventListener('click', () => {
+        if (this.activeChapter > 0) {
+          this.activeChapter--;
+          renderBookState();
+          if (window.soundManager) window.soundManager.playClick();
+        }
+      });
+    }
+
+    if (btnNext) {
+      btnNext.addEventListener('click', () => {
+        if (this.activeChapter < chapters.length - 1) {
+          this.activeChapter++;
+          renderBookState();
+          if (window.soundManager) window.soundManager.playClick();
+        }
+      });
+    }
+
+    if (btnToggleAll) {
+      btnToggleAll.addEventListener('click', () => {
+        this.showAllChapters = !this.showAllChapters;
+        renderBookState();
+        if (window.soundManager) window.soundManager.playClick();
+      });
+    }
+
+    const scrollToSimulasiSection = () => {
+      const target = document.getElementById('materi-simulasi-section');
+      const nlCard = document.getElementById('materi-interactive-numberline-card');
+      if (flowDasar) flowDasar.classList.remove('active');
+      if (flowSim) flowSim.classList.add('active');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (nlCard) {
+        nlCard.classList.add('sim-highlight-pulse');
+        setTimeout(() => nlCard.classList.remove('sim-highlight-pulse'), 1400);
+      }
+    };
+
+    if (btnContinueSim) {
+      btnContinueSim.addEventListener('click', () => {
+        scrollToSimulasiSection();
+        if (window.soundManager) window.soundManager.playCorrect();
+      });
+    }
+
+    if (flowDasar) {
+      flowDasar.addEventListener('click', (e) => {
+        e.preventDefault();
+        flowDasar.classList.add('active');
+        if (flowSim) flowSim.classList.remove('active');
+        const dasarEl = document.getElementById('materi-dasar-section');
+        if (dasarEl) dasarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    if (flowSim) {
+      flowSim.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToSimulasiSection();
+      });
+    }
+
+    // Integrasi tombol contoh di Bab B, C, D langsung ke Garis Bilangan Interaktif lama
+    document.querySelectorAll('.btn-link-sim-inline').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-sim-jump');
+        const start = parseInt(btn.getAttribute('data-start'), 10);
+        const nlCard = document.getElementById('materi-interactive-numberline-card');
+        if (nlCard) {
+          nlCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          nlCard.classList.add('sim-highlight-pulse');
+          setTimeout(() => nlCard.classList.remove('sim-highlight-pulse'), 1400);
+        }
+
+        if (mode === 'line') {
+          const container = document.getElementById('interactive-numberline-canvas');
+          if (container) {
+            this.currentPosition = start;
+            this.renderExplorerLine(container, start);
+            this.updatePositionFeedback(start);
+          }
+        } else if (mode === 'jump') {
+          const op = btn.getAttribute('data-op');
+          const steps = parseInt(btn.getAttribute('data-steps'), 10);
+          const selStart = document.getElementById('jump-start-val');
+          const selOp = document.getElementById('jump-op-val');
+          const selSteps = document.getElementById('jump-steps-val');
+          if (selStart) selStart.value = String(start);
+          if (selOp) selOp.value = op;
+          if (selSteps) selSteps.value = String(steps);
+          setTimeout(() => this.animateJump(start, op, steps), 350);
+        }
+
+        if (flowDasar) flowDasar.classList.remove('active');
+        if (flowSim) flowSim.classList.add('active');
+        if (window.soundManager) window.soundManager.playClick();
+      });
+    });
+
+    renderBookState();
   }
 
   /**
